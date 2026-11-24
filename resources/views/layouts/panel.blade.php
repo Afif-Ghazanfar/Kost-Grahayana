@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Panel') — {{ config('kos.name') }}</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body class="panel">
+@php
+    // Aksen identitas: kamar penghuni ditampilkan pada chip pengguna.
+    $panelTenancy = auth()->user()->isPenghuni() ? auth()->user()->activeTenancy() : null;
+@endphp
+<div class="panel-shell">
+    <aside class="panel-side">
+        <a class="brand brand-side" href="{{ route('home') }}">
+            <span class="brand-mark">KG</span>
+            <span class="brand-text">
+                <strong>KOS</strong>
+                <em>GRAHAYANA</em>
+            </span>
+        </a>
+
+        <nav class="panel-nav">
+            @if (auth()->user()->isAdmin())
+                <span class="nav-group">Pengelolaan</span>
+                <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Dashboard</a>
+                <a href="{{ route('admin.rooms.index') }}" class="{{ request()->routeIs('admin.rooms.*') ? 'active' : '' }}">Data Kamar</a>
+                <a href="{{ route('admin.reservations.index') }}" class="{{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}">Validasi Reservasi</a>
+                <a href="{{ route('admin.payments.index') }}" class="{{ request()->routeIs('admin.payments.*') ? 'active' : '' }}">Pembayaran &amp; Tagihan</a>
+                <span class="nav-group">Penghuni</span>
+                <a href="{{ route('admin.tenants.index') }}" class="{{ request()->routeIs('admin.tenants.*') ? 'active' : '' }}">Penghuni &amp; Kontrak</a>
+                <a href="{{ route('admin.tickets.index') }}" class="{{ request()->routeIs('admin.tickets.*') ? 'active' : '' }}">Tiket Keluhan</a>
+            @else
+                <span class="nav-group">Area Penghuni</span>
+                <a href="{{ route('tenant.dashboard') }}" class="{{ request()->routeIs('tenant.dashboard') ? 'active' : '' }}">Ringkasan Sewa</a>
+                <a href="{{ route('tenant.payments') }}" class="{{ request()->routeIs('tenant.payments') ? 'active' : '' }}">Tagihan &amp; Pembayaran</a>
+                <a href="{{ route('tenant.tickets') }}" class="{{ request()->routeIs('tenant.tickets') ? 'active' : '' }}">Laporan Kerusakan</a>
+            @endif
+            <span class="nav-group">Publik</span>
+            <a href="{{ route('rooms.index') }}">Katalog Kamar</a>
+            <a href="{{ route('home') }}">Halaman Beranda</a>
+        </nav>
+    </aside>
+
+    <div class="panel-main">
+        <header class="panel-top">
+            <div>
+                <h1>@yield('heading', 'Panel')</h1>
+                <p class="muted">@yield('subheading', config('kos.name'))</p>
+                <p class="muted">Pengelola: {{ config('kos.whatsapp_display') }} &middot; {{ config('kos.address') }}</p>
+            </div>
+            <div class="panel-user">
+                <div class="user-chip">
+                    <strong>{{ auth()->user()->name }}</strong>
+                    <span>{{ auth()->user()->roleLabel() }}</span>
+                    @if ($panelTenancy)
+                        <span>Kamar {{ $panelTenancy->room->code }}</span>
+                    @endif
+                </div>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="btn btn-outline" type="submit">Keluar</button>
+                </form>
+            </div>
+        </header>
+
+        @include('partials.flash')
+        @yield('content')
+    </div>
+</div>
+</body>
+</html>
