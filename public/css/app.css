@@ -764,7 +764,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--navy); }
 
 .stat-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(172px, 100%), 1fr));
     gap: 18px;
     margin-bottom: 24px;
 }
@@ -1416,3 +1416,79 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     color: #fff;
 }
 .header-actions .btn-gold { box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 6px 14px rgba(168, 134, 63, .22); }
+
+
+/* ---- pembatalan sewa: label status, kotak ajuan, formulir ringkas ---- */
+.badge-ajuan {
+    background: linear-gradient(180deg, #F6ECD7 0%, #EFE0C4 100%);
+    border: 1px dashed rgba(168, 134, 63, .75);
+    color: #6F5716;
+}
+.badge-dibatalkan {
+    background: linear-gradient(180deg, #F7E4E5 0%, #EFD5D7 100%);
+    border-color: rgba(143, 54, 61, .28);
+    color: #8F363D;
+}
+.cancel-item {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #FCFAF5;
+}
+.cancel-item .notice { margin: 8px 0 12px; }
+.cancel-box { margin-top: 8px; }
+.cancel-box > summary {
+    cursor: pointer;
+    font-size: 11.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    padding: 4px 0;
+    list-style: none;
+}
+.cancel-box > summary::-webkit-details-marker { display: none; }
+.cancel-box > summary::before { content: "\2014  "; }
+.cancel-box > summary:hover { color: var(--navy); }
+.cancel-box[open] > summary { margin-bottom: 6px; }
+.cancel-box form { padding: 8px 0 0; border-top: 1px dashed var(--line); margin-top: 4px; }
+.cancel-box textarea, .cancel-item textarea { width: 100%; }
+.form-error {
+    color: #8F363D;
+    font-size: 12px;
+    margin: 2px 0 8px;
+}
+.btn-danger {
+    background: linear-gradient(180deg, #A34A52 0%, #8F363D 100%);
+    border-color: rgba(120, 40, 46, .5);
+    color: #FFF6F6;
+}
+.btn-danger:hover { background: linear-gradient(180deg, #B0565E 0%, #9A3D45 100%); color: #fff; }
+
+
+/* ---- pintasan pembatalan pada tabel kontrak terasa bisa diklik ---- */
+.cancel-box > summary {
+    display: inline-block;
+    border: 1px solid rgba(143, 54, 61, .35);
+    border-radius: 8px;
+    padding: 6px 11px;
+    color: #8F363D;
+    background: linear-gradient(180deg, #FDF7F7 0%, #F8ECED 100%);
+}
+.cancel-box > summary::before { content: none; }
+.cancel-box > summary:hover { border-color: rgba(143, 54, 61, .6); color: #7B2C33; }
+.cancel-box[open] > summary { margin-bottom: 10px; }
+
+
+/* ---- tombol outline di area panel (latar terang): teks navy, bukan beige ---- */
+.panel-top .btn-outline, .panel-side .btn-outline, .panel-main .btn-ghost {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F6F1E8 100%);
+    border-color: rgba(31, 42, 68, .22);
+    color: var(--navy);
+}
+.panel-top .btn-outline:hover, .panel-side .btn-outline:hover, .panel-main .btn-ghost:hover {
+    background: linear-gradient(180deg, #FFFFFF 0%, #EFE7D7 100%);
+    border-color: rgba(31, 42, 68, .38);
+    color: var(--navy);
+}
+.panel-main .cancel-box > summary { color: #8F363D; }

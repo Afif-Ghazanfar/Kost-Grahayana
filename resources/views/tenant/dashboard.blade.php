@@ -11,6 +11,28 @@
         <p class="muted">Kontrak akan muncul setelah pengajuan reservasi Anda disetujui pengelola.</p>
         <a class="btn btn-primary" href="{{ route('rooms.index') }}">Lihat Katalog Kamar</a>
     </div>
+
+    @if ($cancelled)
+        <div class="card">
+            <div class="card-head">
+                <h2>Sewa kamar {{ $cancelled->room->code }} telah dibatalkan</h2>
+                <span class="badge badge-dibatalkan">Dibatalkan</span>
+            </div>
+            <div class="list-row">
+                <div>
+                    <strong>Alasan pembatalan</strong>
+                    <small>{{ $cancelled->cancel_reason ?: 'Tidak dicatat.' }}</small>
+                </div>
+                <small class="muted">
+                    {{ $cancelled->cancelled_at?->translatedFormat('d F Y') }}
+                    &middot; oleh {{ $cancelled->cancelled_by === 'penghuni' ? 'permintaan Anda' : 'pengelola' }}
+                </small>
+            </div>
+            @if ($cancelled->cancel_note)
+                <p class="notice">Catatan pengelola: {{ $cancelled->cancel_note }}</p>
+            @endif
+        </div>
+    @endif
 @else
     @php
         $daysLeft = $tenancy->daysLeft();
@@ -71,6 +93,45 @@
             <strong>{{ $tickets->count() }}</strong>
             <small>{{ $tickets->where('status', 'selesai')->count() }} selesai</small>
         </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <h2>Pembatalan sewa</h2>
+            @if ($tenancy->hasCancelRequest())
+                <span class="badge badge-ajuan">Menunggu keputusan</span>
+            @elseif ($tenancy->status === 'dibatalkan')
+                <span class="badge badge-dibatalkan">Dibatalkan</span>
+            @endif
+        </div>
+        @if ($tenancy->hasCancelRequest())
+            <p class="notice">Permintaan pembatalan Anda sudah dikirim {{ $tenancy->cancel_requested_at->translatedFormat('d F Y, H.i') }} dan sedang ditinjau pengelola. Kamar {{ $tenancy->room->code }} tetap menjadi milik Anda sampai ada keputusan.</p>
+            <div class="list-row">
+                <div>
+                    <strong>Alasan yang Anda ajukan</strong>
+                    <small>{{ $tenancy->cancel_reason }}</small>
+                </div>
+            </div>
+            @if ($tenancy->cancel_note)
+                <p class="muted">Catatan pengelola: {{ $tenancy->cancel_note }}</p>
+            @endif
+        @else
+            <p class="muted">Bila Anda perlu menghentikan sewa lebih cepat, ajukan pembatalan beserta alasannya. Pengelola akan meninjau sebelum kontrak ditutup.</p>
+            <form method="POST" action="{{ route('tenant.tenancy.cancel') }}"
+                  onsubmit="return confirm('Kirim permintaan pembatalan sewa kamar {{ $tenancy->room->code }}? Kontrak belum berakhir sampai pengelola menyetujui.');">
+                @csrf
+                <div class="field">
+                    <label for="cancel_reason">Alasan pembatalan</label>
+                    <textarea id="cancel_reason" name="cancel_reason" rows="3" maxlength="500" minlength="10"
+                              placeholder="Contoh: pindah tugas ke luar kota mulai bulan depan." required>{{ old('cancel_reason') }}</textarea>
+                    <small class="muted">Minimal 10 karakter. Alasan ini dibaca pengelola saat meninjau.</small>
+                </div>
+                @error('cancel_reason')
+                    <p class="form-error">{{ $message }}</p>
+                @enderror
+                <button class="btn btn-outline" type="submit">Ajukan Pembatalan Sewa</button>
+            </form>
+        @endif
     </div>
 
     <div class="two-col">

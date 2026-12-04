@@ -21,6 +21,9 @@ class TenantController extends Controller
             'residents' => User::where('role', User::ROLE_PENGHUNI)->count(),
             'availableRooms' => Room::where('status', '!=', 'terisi')->orderBy('code')->get(),
             'endingSoon' => Tenancy::with(['user', 'room'])->endingSoon(7)->orderBy('end_date')->get(),
+            'activeTenancies' => Tenancy::with(['user', 'room'])->active()->orderBy('start_date')->get(),
+            'cancelRequests' => Tenancy::with(['user', 'room'])->whereNotNull('cancel_requested_at')
+                ->orderBy('cancel_requested_at')->get(),
         ]);
     }
 
@@ -89,17 +92,13 @@ class TenantController extends Controller
         $error = DB::transaction(function () use ($tenancy) {
             $tenancy = Tenancy::lockForUpdate()->findOrFail($tenancy->id);
 
-            if ($tenancy->status === 'selesai') {
-                return 'Kontrak '.$tenancy->user->name.' ('.$tenancy->room->code.') sudah diakhiri sebelumnya.';
+            if (! $tenancy->isActive()) {
+                return 'Kontrak '.$tenancy->user->name.' ('.$tenancy->room->code.') berstatus '.$tenancy->statusLabel().', tidak dapat diakhiri lagi.';
             }
 
-            $tenancy->update(['status' => 'selesai']);
+            $tenancy->update(['status' => Tenancy::STATUS_SELESAI, 'cancel_requested_at' => null]);
 
-            $room = Room::lockForUpdate()->findOrFail($tenancy->room_id);
-
-            if (! $room->tenancies()->where('status', 'aktif')->exists()) {
-                $room->update(['status' => 'tersedia']);
-            }
+            $this->releaseRoom($tenancy);
 
             return null;
         });
@@ -109,5 +108,104 @@ class TenantController extends Controller
         }
 
         return back()->with('success', 'Kontrak '.$tenancy->user->name.' ('.$tenancy->room->code.') diakhiri; kamar kembali tersedia.');
+    }
+
+    /** Pengelola membatalkan sewa atas inisiatif sendiri, alasan wajib dicatat. */
+    public function cancelTenancy(Request $request, Tenancy $tenancy)
+    {
+        $data = $request->validate([
+            'cancel_note' => ['required', 'string', 'min:5', 'max:500'],
+        ], [
+            'cancel_note.required' => 'Tuliskan alasan pembatalan agar tercatat pada kontrak penghuni.',
+            'cancel_note.min' => 'Alasan pembatalan minimal 5 karakter.',
+        ]);
+
+        $error = DB::transaction(function () use ($tenancy, $data) {
+            $tenancy = Tenancy::lockForUpdate()->findOrFail($tenancy->id);
+
+            if (! $tenancy->isActive()) {
+                return 'Kontrak '.$tenancy->user->name.' ('.$tenancy->room->code.') berstatus '.$tenancy->statusLabel().'.';
+            }
+
+            $tenancy->update([
+                'status' => Tenancy::STATUS_DIBATALKAN,
+                'cancel_note' => $data['cancel_note'],
+                'cancelled_at' => now(),
+                'cancelled_by' => 'pengelola',
+            ]);
+
+            $this->releaseRoom($tenancy);
+
+            return null;
+        });
+
+        if ($error) {
+            return back()->with('error', $error);
+        }
+
+        return back()->with('success', 'Sewa '.$tenancy->user->name.' ('.$tenancy->room->code.') dibatalkan oleh pengelola; kamar kembali tersedia.');
+    }
+
+    /** Pengelola memutuskan permintaan pembatalan dari penghuni. */
+    public function decideCancellation(Request $request, Tenancy $tenancy)
+    {
+        $data = $request->validate([
+            'decision' => ['required', 'in:setujui,tolak'],
+            'cancel_note' => ['required', 'string', 'min:5', 'max:500'],
+        ], [
+            'cancel_note.required' => 'Tuliskan catatan keputusan untuk penghuni.',
+            'cancel_note.min' => 'Catatan keputusan minimal 5 karakter.',
+        ]);
+
+        $error = DB::transaction(function () use ($tenancy, $data) {
+            $tenancy = Tenancy::lockForUpdate()->findOrFail($tenancy->id);
+
+            if (! $tenancy->hasCancelRequest()) {
+                return 'Tidak ada permintaan pembatalan yang menunggu keputusan pada kontrak ini.';
+            }
+
+            if ($data['decision'] === 'tolak') {
+                $tenancy->update([
+                    'cancel_requested_at' => null,
+                    'cancel_note' => 'Ditolak pengelola: '.$data['cancel_note'],
+                ]);
+
+                return null;
+            }
+
+            if (! $tenancy->isActive()) {
+                return 'Kontrak '.$tenancy->user->name.' ('.$tenancy->room->code.') berstatus '.$tenancy->statusLabel().'.';
+            }
+
+            $tenancy->update([
+                'status' => Tenancy::STATUS_DIBATALKAN,
+                'cancel_note' => $data['cancel_note'],
+                'cancelled_at' => now(),
+                'cancelled_by' => 'penghuni',
+            ]);
+
+            $this->releaseRoom($tenancy);
+
+            return null;
+        });
+
+        if ($error) {
+            return back()->with('error', $error);
+        }
+
+        $pesan = $data['decision'] === 'tolak'
+            ? 'Permintaan pembatalan '.$tenancy->user->name.' ditolak; kontrak tetap berjalan.'
+            : 'Permintaan pembatalan '.$tenancy->user->name.' disetujui; kontrak ditutup dan kamar kembali tersedia.';
+
+        return back()->with('success', $pesan);
+    }
+
+    private function releaseRoom(Tenancy $tenancy): void
+    {
+        $room = Room::lockForUpdate()->findOrFail($tenancy->room_id);
+
+        if (! $room->tenancies()->where('status', Tenancy::STATUS_AKTIF)->exists()) {
+            $room->update(['status' => 'tersedia']);
+        }
     }
 }

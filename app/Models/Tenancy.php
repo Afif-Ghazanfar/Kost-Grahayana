@@ -14,9 +14,14 @@ class Tenancy extends Model
 
     protected $table = 'tenancies';
 
+    public const STATUS_AKTIF = 'aktif';
+    public const STATUS_SELESAI = 'selesai';
+    public const STATUS_DIBATALKAN = 'dibatalkan';
+
     protected $fillable = [
         'user_id', 'room_id', 'reservation_id', 'start_date',
         'end_date', 'monthly_price', 'status',
+        'cancel_requested_at', 'cancel_reason', 'cancel_note', 'cancelled_at', 'cancelled_by',
     ];
 
     protected function casts(): array
@@ -25,6 +30,8 @@ class Tenancy extends Model
             'start_date' => 'date',
             'end_date' => 'date',
             'monthly_price' => 'decimal:2',
+            'cancel_requested_at' => 'datetime',
+            'cancelled_at' => 'datetime',
         ];
     }
 
@@ -43,9 +50,34 @@ class Tenancy extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function isActive(): bool
+    {
+        return $this->status === self::STATUS_AKTIF;
+    }
+
+    public function hasCancelRequest(): bool
+    {
+        return $this->cancel_requested_at !== null;
+    }
+
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            self::STATUS_AKTIF => 'Aktif',
+            self::STATUS_SELESAI => 'Selesai',
+            self::STATUS_DIBATALKAN => 'Dibatalkan',
+            default => ucfirst((string) $this->status),
+        };
+    }
+
     public function daysLeft(): int
     {
         return (int) now()->startOfDay()->diffInDays($this->end_date, false);
+    }
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('status', self::STATUS_AKTIF);
     }
 
     public function scopeEndingSoon(Builder $query, int $days = 7): Builder

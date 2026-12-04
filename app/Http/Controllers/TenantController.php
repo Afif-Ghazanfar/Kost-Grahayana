@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\MaintenanceTicket;
 use App\Models\Payment;
+use App\Models\Tenancy;
 use App\Support\Uploads;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,6 +19,9 @@ class TenantController extends Controller
             'tenancy' => $tenancy,
             'payments' => $tenancy ? $tenancy->payments()->orderByDesc('due_date')->get() : collect(),
             'tickets' => $request->user()->tickets()->with('room')->latest()->take(5)->get(),
+            'cancelled' => $request->user()->tenancies()->with('room')
+                ->where('status', \App\Models\Tenancy::STATUS_DIBATALKAN)
+                ->latest('cancelled_at')->first(),
         ]);
     }
 
@@ -66,6 +70,34 @@ class TenantController extends Controller
         }
 
         return back()->with('success', 'Bukti pembayaran terkirim dan menunggu verifikasi admin.');
+    }
+
+    public function requestCancellation(Request $request)
+    {
+        $data = $request->validate([
+            'cancel_reason' => ['required', 'string', 'min:10', 'max:500'],
+        ], [
+            'cancel_reason.required' => 'Tuliskan alasan pembatalan sewa.',
+            'cancel_reason.min' => 'Alasan pembatalan minimal 10 karakter agar pengelola dapat meninjaunya.',
+        ]);
+
+        $tenancy = $request->user()->activeTenancy();
+
+        if (! $tenancy) {
+            return back()->with('error', 'Tidak ada kontrak sewa aktif yang dapat dibatalkan.');
+        }
+
+        if ($tenancy->hasCancelRequest()) {
+            return back()->with('error', 'Permintaan pembatalan untuk kamar '.$tenancy->room->code.' sudah dikirim dan sedang ditinjau pengelola.');
+        }
+
+        $tenancy->update([
+            'cancel_requested_at' => now(),
+            'cancel_reason' => $data['cancel_reason'],
+            'cancel_note' => null,
+        ]);
+
+        return back()->with('success', 'Permintaan pembatalan sewa kamar '.$tenancy->room->code.' terkirim beserta alasannya. Pengelola akan menghubungi Anda.');
     }
 
     public function onlinePayment(Request $request, Payment $payment)

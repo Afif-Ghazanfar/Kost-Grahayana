@@ -155,7 +155,14 @@ return [
         'note' => 'Under Maintenance',
         'detail' => 'Pembayaran daring sedang dalam pengembangan, jadi belum dapat dipakai. Seluruh '
             .'tagihan tetap dibayar melalui transfer manual, lalu bukti transfer diunggah pada halaman ini.',
-        'provider' => 'Penyedia payment gateway belum ditetapkan pengelola',
+        'provider' => 'Midtrans (belum diaktifkan)',
+        // Kunci disiapkan agar penyambungan Midtrans tinggal mengisi .env.
+        'midtrans' => [
+            'merchant_id' => env('MIDTRANS_MERCHANT_ID'),
+            'client_key' => env('MIDTRANS_CLIENT_KEY'),
+            'server_key' => env('MIDTRANS_SERVER_KEY'),
+            'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
+        ],
         'plan' => [
             'Membayar tagihan langsung dari halaman tagihan tanpa transfer manual.',
             'Status tagihan berubah otomatis setelah pembayaran berhasil.',

@@ -59,6 +59,7 @@ Route::middleware(['auth', 'role:penghuni'])->prefix('penghuni')->name('tenant.'
     Route::get('/pembayaran', [TenantController::class, 'payments'])->name('payments');
     Route::post('/pembayaran/{payment}/bukti', [TenantController::class, 'uploadProof'])->name('payments.proof');
     Route::get('/pembayaran/online/{payment}', [TenantController::class, 'onlinePayment'])->name('payments.online');
+    Route::post('/pembatalan', [TenantController::class, 'requestCancellation'])->name('tenancy.cancel');
     Route::get('/laporan', [TenantController::class, 'tickets'])->name('tickets');
     Route::post('/laporan', [TenantController::class, 'storeTicket'])->name('tickets.store');
 });
@@ -90,6 +91,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/penghuni', [Admin\TenantController::class, 'store'])->name('tenants.store');
     Route::post('/penghuni/kontrak', [Admin\TenantController::class, 'storeTenancy'])->name('tenants.tenancy.store');
     Route::patch('/penghuni/kontrak/{tenancy}', [Admin\TenantController::class, 'endTenancy'])->name('tenants.tenancy.end');
+    Route::post('/penghuni/kontrak/{tenancy}/batal', [Admin\TenantController::class, 'cancelTenancy'])->name('tenants.tenancy.cancel');
+    Route::post('/penghuni/kontrak/{tenancy}/batal-ajuan', [Admin\TenantController::class, 'decideCancellation'])->name('tenants.tenancy.cancel.decide');
 
     Route::get('/keluhan', [Admin\TicketController::class, 'index'])->name('tickets.index');
     Route::patch('/keluhan/{ticket}', [Admin\TicketController::class, 'update'])->name('tickets.update');

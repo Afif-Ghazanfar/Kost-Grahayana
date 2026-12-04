@@ -11,7 +11,7 @@
         <h1 class="hero-title">Kos di cluster Grahayana</h1>
         <p class="hero-sub">
             Dua tipe kamar dengan harga tetap. Air minum, gas memasak, dapur, kulkas, dan WiFi
-            sudah termasuk.
+            included.
         </p>
         <div class="hero-price">
             <div class="price-item">
@@ -91,8 +91,8 @@
     <div class="container reveal">
         <div class="band-head">
             <div>
-                <span class="section-label">Fasilitas Bersama</span>
-                <h2 class="band-title">Sudah termasuk, tidak menambah tagihan</h2>
+                <span class="section-label">Include dengan kamar</span>
+                <h2 class="band-title">Fasilitas Bersama</h2>
                 <p class="band-lead">Semua penghuni memakai fasilitas berikut tanpa biaya tambahan bulanan.</p>
             </div>
         </div>
