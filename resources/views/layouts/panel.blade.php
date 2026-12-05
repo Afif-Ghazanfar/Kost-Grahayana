@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Panel') — {{ config('kos.name') }}</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+
 </head>
 <body class="panel">
 @php
@@ -14,7 +18,7 @@
 <div class="panel-shell">
     <aside class="panel-side">
         <a class="brand brand-side" href="{{ route('home') }}">
-            <span class="brand-mark">KG</span>
+            <img class="brand-mark-img" src="{{ asset('images/logo-mark.png') }}" alt="Kos Grahayana" width="46" height="46">
             <span class="brand-text">
                 <strong>KOS</strong>
                 <em>GRAHAYANA</em>

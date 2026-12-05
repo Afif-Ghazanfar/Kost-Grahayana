@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Kos Grahayana') — {{ config('kos.name') }}</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+
 </head>
 <body class="public">
 
@@ -24,7 +28,7 @@
 <header class="site-header">
     <div class="container header-inner">
         <a class="brand" href="{{ route('home') }}">
-            <span class="brand-mark">KG</span>
+            <img class="brand-mark-img" src="{{ asset('images/logo-mark.png') }}" alt="Kos Grahayana" width="46" height="46">
             <span class="brand-text">
                 <strong>KOS</strong>
                 <em>GRAHAYANA</em>
@@ -67,7 +71,7 @@
 <footer class="site-footer">
     <div class="container footer-cols">
         <div>
-            <h4>Kos Grahayana</h4>
+            <img class="footer-logo" src="{{ asset('images/logo-grahayana.png') }}" alt="Kos Grahayana" width="196" height="116">
             <p>{{ config('kos.tagline') }}</p>
             <p class="muted">{{ config('kos.address') }}</p>
             <p class="muted">Dua tipe kamar: Kamar Mandi Luar dan Kamar Mandi Dalam.</p>

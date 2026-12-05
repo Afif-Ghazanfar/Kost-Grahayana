@@ -1361,3 +1361,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     .header-actions .btn { padding: 6px 9px; font-size: 10px; }
     .header-actions .btn-gold { padding: 7px 11px; }
 }
+
+
+/* ---- logo: ikon di header & wordmark di footer ---- */
+.brand-mark-img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(12, 18, 34, .38));
+}
+.brand-side .brand-mark-img { width: 44px; height: 44px; }
+.footer-logo {
+    display: block;
+    width: 196px;
+    height: auto;
+    margin-bottom: 14px;
+    opacity: 1;
+}
+.site-footer .footer-bottom { margin-top: 18px; }
+@media (max-width: 560px) {
+    .brand-mark-img { width: 36px; height: 36px; }
+}
+@media (max-width: 400px) {
+    .brand-mark-img { width: 32px; height: 32px; }
+}
