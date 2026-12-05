@@ -44,7 +44,7 @@
             <div class="price-card">
                 <span class="eyebrow">Ringkasan Kamar</span>
                 <h3>{{ $room->name }}</h3>
-                <p class="muted">{{ $room->type }} &middot; {{ $room->size_m2 }} m&sup2;</p>
+                <p class="muted">{{ $room->type }}@if ($room->size_m2) &middot; {{ $room->size_m2 }} m&sup2;@endif</p>
                 <p class="price">Rp {{ number_format((float) $room->price, 0, ',', '.') }}<small>/bulan</small></p>
                 <ul class="price-meta">
                     @foreach ($room->facilityList() as $facility)

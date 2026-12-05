@@ -16,7 +16,7 @@
         <div class="hero-price">
             <div class="price-item">
                 <span>Kamar mandi luar</span>
-                <strong>Rp 1.500.000</strong>
+                <strong>Rp 1.600.000</strong>
                 <em>per bulan</em>
             </div>
             <div class="price-item">
@@ -126,15 +126,15 @@
                     <li>{{ $line }}</li>
                 @endforeach
             </ul>
-            <p style="margin-top:22px">
+            <div class="btn-group" style="margin-top:22px">
                 <a class="btn btn-primary btn-lg" target="_blank" rel="noopener"
                    href="https://wa.me/{{ config('kos.whatsapp') }}?text={{ rawurlencode('Halo, saya ingin melihat lokasi Kos Grahayana. Apakah bisa atur waktu kunjungan?') }}">
                     Atur Waktu Kunjungan
                 </a>
-                <a class="btn btn-outline btn-lg" style="margin-left:8px" target="_blank" rel="noopener" href="{{ config('kos.maps') }}">
+                <a class="btn btn-outline btn-lg" target="_blank" rel="noopener" href="{{ config('kos.maps') }}">
                     Buka di Google Maps
                 </a>
-            </p>
+            </div>
         </div>
     </div>
 </section>
@@ -188,7 +188,7 @@
         <p>
             Kos Grahayana adalah rumah sewa dua lantai berisi {{ $stats['total'] }} kamar di dalam
             Cluster Grahayana, Karawang. Semua kamar disewakan bulanan dengan dua pilihan: Kamar Mandi Luar
-            seharga Rp 1.500.000 dan Kamar Mandi Dalam seharga Rp 1.600.000. Harga tersebut tetap, tanpa
+            dan Kamar Mandi Dalam, keduanya seharga Rp 1.600.000 per bulan. Harga tersebut tetap, tanpa
             tambahan untuk air minum, gas memasak, dapur bersama, kulkas bersama, maupun WiFi.
         </p>
         <p>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Panel') — {{ config('kos.name') }}</title>
+    <title>{{ config('kos.name') }}@hasSection('title') — @yield('title')@endif</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('favicon.png') }}">

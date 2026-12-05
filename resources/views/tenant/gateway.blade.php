@@ -50,12 +50,12 @@
         <li>Cantumkan nomor kamar {{ $tenancy?->room?->code ?? 'Anda' }} pada berita transfer.</li>
         <li>Unggah bukti transfer pada halaman tagihan, lalu tunggu verifikasi pengelola.</li>
     </ol>
-    <p style="margin-top:18px">
+    <div class="btn-group" style="margin-top:18px">
         <a class="btn btn-gold" href="{{ route('tenant.payments') }}">Kembali ke halaman tagihan</a>
-        <a class="btn btn-outline" style="margin-left:8px" target="_blank" rel="noopener"
+        <a class="btn btn-outline" target="_blank" rel="noopener"
            href="https://wa.me/{{ config('kos.whatsapp') }}?text={{ rawurlencode('Halo, saya ingin menanyakan pembayaran tagihan '.$payment->periodLabel().' di Kos Grahayana.') }}">
             Tanya pengelola
         </a>
-    </p>
+    </div>
 </div>
 @endsection

@@ -62,14 +62,14 @@
         <div class="field">
             <label for="price">Tarif per bulan (Rp)</label>
             <input type="number" id="price" name="price" step="50000" min="0"
-                   value="{{ old('price', $room->price) }}" placeholder="1500000" required>
+                   value="{{ old('price', $room->price) }}" placeholder="1600000" required>
         </div>
 
         <div class="field">
             <label for="facilities">Fasilitas (pisahkan dengan koma)</label>
             <input type="text" id="facilities" name="facilities" maxlength="500"
                    value="{{ old('facilities', $room->facilities) }}"
-                   placeholder="Kasur 140x200, Lemari, AC, Kamar Mandi Dalam">
+                   placeholder="Kasur 100x200, Lemari, Meja, Kamar Mandi Dalam">
             <small class="muted">Setiap fasilitas tampil sebagai label pada halaman katalog kamar.</small>
         </div>
 

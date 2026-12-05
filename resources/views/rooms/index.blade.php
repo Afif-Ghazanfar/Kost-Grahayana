@@ -8,8 +8,8 @@
         <span class="section-label">Katalog Kamar</span>
         <h1 class="band-title">Semua kamar di Kos Grahayana</h1>
         <p class="band-lead">
-            {{ $rooms->count() }} kamar ditampilkan. Dua tipe tersedia: Kamar Mandi Luar Rp 1.500.000 dan
-            Kamar Mandi Dalam Rp 1.600.000 per bulan, keduanya sudah termasuk fasilitas bersama.
+            {{ $rooms->count() }} kamar ditampilkan. Dua tipe tersedia: Kamar Mandi Luar dan
+            Kamar Mandi Dalam, keduanya Rp 1.600.000 per bulan dan sudah termasuk fasilitas bersama.
         </p>
     </div>
 </section>

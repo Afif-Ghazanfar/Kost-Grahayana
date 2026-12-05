@@ -6,7 +6,7 @@ pendataan penghuni, tagihan dan verifikasi pembayaran, pengingat masa sewa, sert
 ## Data usaha
 
 - 16 kamar, dua tipe:
-  - **Kamar Mandi Luar** — Rp 1.500.000/bulan
+  - **Kamar Mandi Luar** — Rp 1.600.000/bulan
   - **Kamar Mandi Dalam** — Rp 1.600.000/bulan
 - Fasilitas bersama tanpa biaya tambahan: air minum gratis, gas memasak gratis, dapur bersama,
   kulkas bersama, WiFi gratis, deep cleaning sebulan sekali, balkon lantai 2, rooftop kecil lantai 3.

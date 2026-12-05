@@ -22,10 +22,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $types = [
-            'A' => ['name' => 'Kamar Mandi Luar', 'price' => 1500000,
+            'A' => ['name' => 'Kamar Mandi Luar', 'price' => 1600000,
                 'facilities' => 'Kasur 120x200, Lemari, Meja, Jendela, Kamar Mandi Luar (bersama)'],
             'B' => ['name' => 'Kamar Mandi Dalam', 'price' => 1600000,
-                'facilities' => 'Kasur 140x200, Lemari, Meja, Jendela, Kamar Mandi Dalam'],
+                'facilities' => 'Kasur 100x200, Lemari, Meja, Jendela, Kamar Mandi Dalam'],
         ];
 
         $rooms = collect();

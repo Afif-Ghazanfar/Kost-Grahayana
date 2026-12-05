@@ -26,4 +26,39 @@
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
     }
+
+    var navToggle = document.querySelector('.nav-toggle');
+    var mobileMenu = document.getElementById('mobile-menu');
+    if (navToggle && mobileMenu) {
+        var setMenuOpen = function (open) {
+            mobileMenu.hidden = !open;
+            mobileMenu.classList.toggle('is-open', open);
+            navToggle.classList.toggle('is-open', open);
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            navToggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        };
+
+        navToggle.addEventListener('click', function () {
+            setMenuOpen(mobileMenu.hidden);
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                setMenuOpen(false);
+            });
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !mobileMenu.hidden) {
+                setMenuOpen(false);
+                navToggle.focus();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 980 && !mobileMenu.hidden) {
+                setMenuOpen(false);
+            }
+        });
+    }
 })();

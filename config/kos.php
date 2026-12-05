@@ -10,61 +10,11 @@ return [
     'email' => env('KOS_EMAIL', 'admin@grahayana.test'),
     'account_label' => 'KOSGRAHAYANA',
     'total_rooms' => 16,
-    'bank' => [
-        'name' => env('KOS_BANK', 'Bank Mandiri'),
-        'account' => env('KOS_BANK_ACCOUNT', '1300099887766'),
-        'holder' => env('KOS_BANK_HOLDER', 'Pengelola Kos Grahayana'),
-    ],
-
-    // Dua tipe kamar yang disewakan.
-    'room_types' => [
-        [
-            'name' => 'Kamar Mandi Luar',
-            'price' => 1500000,
-            'short' => 'Kamar mandi bersama di luar kamar, dirawat dan dibersihkan berkala.',
-            'highlights' => [
-                'Kamar mandi bersama di luar kamar',
-                'Kasur, lemari, dan meja',
-                'Jendela dengan sirkulasi udara',
-                'Seluruh fasilitas bersama dapat dipakai',
-            ],
-        ],
-        [
-            'name' => 'Kamar Mandi Dalam',
-            'price' => 1600000,
-            'short' => 'Kamar mandi pribadi di dalam kamar, lebih leluasa dan privat.',
-            'highlights' => [
-                'Kamar mandi pribadi di dalam kamar',
-                'Kasur, lemari, dan meja',
-                'Jendela dengan sirkulasi udara',
-                'Seluruh fasilitas bersama dapat dipakai',
-            ],
-        ],
-    ],
-
-    // Fasilitas bersama untuk semua penghuni, tanpa biaya tambahan.
-    'facilities' => [
-        ['name' => 'Air minum gratis', 'note' => 'Isi ulang tanpa batas, tersedia di dapur bersama.'],
-        ['name' => 'Gas untuk memasak gratis', 'note' => 'Tabung gas dan kompor dapur bersama disediakan pengelola.'],
-        ['name' => 'Dapur bersama', 'note' => 'Kompor, meja masak, dan tempat cuci piring terpisah.'],
-        ['name' => 'Kulkas bersama', 'note' => 'Rak penyimpanan ditandai per kamar agar tidak tertukar.'],
-        ['name' => 'WiFi gratis', 'note' => 'Jaringan aktif 24 jam menjangkau seluruh kamar dan area bersama.'],
-        ['name' => 'Deep cleaning sebulan sekali', 'note' => 'Petugas membersihkan area bersama dan kamar mandi secara terjadwal, tanpa biaya tambahan.'],
-        ['name' => 'Balkon lantai 2', 'note' => 'Area duduk untuk bersantai dan menjemur.'],
-        ['name' => 'Rooftop kecil lantai 3', 'note' => 'Area terbuka untuk sore hari, cocok bekerja atau mengobrol.'],
-    ],
-
-    'environment' => [
-        'Satu gerbang masuk cluster dengan penjagaan.',
-        'Parkir motor dan mobil di bawah kanopi baja depan bangunan.',
-        'Jalan lingkungan cukup lebar untuk mobil sampai depan kos.',
-        'Dua lantai: kamar di lantai dasar dan lantai dua, balkon di lantai dua, rooftop di lantai tiga.',
-    ],
 
     // Fakta yang sudah berlaku di sistem (bukan janji pemasaran).
     'terms' => [
         ['Yang berlaku', 'Sewa bulanan minimum 1 bulan dan diperpanjang per bulan.'],
-        ['Tarif', 'Kamar Mandi Luar Rp 1.500.000, Kamar Mandi Dalam Rp 1.600.000 per bulan.'],
+        ['Tarif', 'Kamar Mandi Luar dan Kamar Mandi Dalam sama-sama Rp 1.600.000 per bulan.'],
         ['Tagihan', 'Tagihan terbit setiap awal periode; tanggal jatuh tempo mengikuti tanggal mulai sewa.'],
         ['Pembayaran', 'Transfer manual ke rekening pengelola, lalu unggah bukti lewat area penghuni.'],
         ['Validasi', 'Kamar ditandai Booking selama pengajuan menunggu pemeriksaan pengelola.'],
@@ -94,11 +44,11 @@ return [
     'room_types' => [
         [
             'name' => 'Kamar Mandi Luar',
-            'price' => 1500000,
+            'price' => 1600000,
             'short' => 'Kamar mandi bersama di luar kamar, dirawat dan dibersihkan berkala.',
             'highlights' => [
                 'Kamar mandi bersama di luar kamar',
-                'Kasur, lemari, dan meja',
+                'Kasur 120x200, lemari, dan meja',
                 'Jendela dengan sirkulasi udara',
                 'Seluruh fasilitas bersama dapat dipakai',
             ],
@@ -109,7 +59,7 @@ return [
             'short' => 'Kamar mandi pribadi di dalam kamar, lebih leluasa dan privat.',
             'highlights' => [
                 'Kamar mandi pribadi di dalam kamar',
-                'Kasur, lemari, dan meja',
+                'Kasur 100x200, lemari, dan meja',
                 'Jendela dengan sirkulasi udara',
                 'Seluruh fasilitas bersama dapat dipakai',
             ],
