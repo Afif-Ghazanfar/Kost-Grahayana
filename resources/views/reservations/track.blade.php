@@ -11,7 +11,8 @@
 
         <form class="inline-form" method="POST" action="{{ route('reservations.track.lookup') }}">
             @csrf
-            <input type="text" name="code" value="{{ $code }}" placeholder="RSV-XXXXXX" required>
+            <label class="sr-only" for="code">Kode reservasi</label>
+            <input type="text" id="code" name="code" value="{{ $code }}" placeholder="RSV-XXXXXX" required>
             <button class="btn btn-primary" type="submit">Cari</button>
         </form>
 

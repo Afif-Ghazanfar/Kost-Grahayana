@@ -108,8 +108,8 @@
                     <td>{{ $payment->tenancy->room->code }}</td>
                     <td class="nowrap">{{ $payment->periodLabel() }}</td>
                     <td><span class="badge badge-payment-{{ $payment->status }}">{{ $payment->statusLabel() }}</span></td>
-                    <td class="nowrap">{{ $payment->verified_at?->translatedFormat('d M Y H:i') ?? '—' }}</td>
-                    <td class="wrap">{{ $payment->admin_note ?: '—' }}</td>
+                    <td class="nowrap">{{ $payment->verified_at?->translatedFormat('d M Y H:i') ?? 'Belum diverifikasi' }}</td>
+                    <td class="wrap">{{ $payment->admin_note ?: 'Belum ada catatan' }}</td>
                 </tr>
             @empty
                 <tr>

@@ -27,7 +27,7 @@
                     <td>{{ $room->name }}</td>
                     <td>{{ $room->type }}</td>
                     <td class="nowrap">Rp {{ number_format((float) $room->price, 0, ',', '.') }}</td>
-                    <td class="wrap">{{ implode(', ', $room->facilityList()) ?: '—' }}</td>
+                    <td class="wrap">{{ implode(', ', $room->facilityList()) ?: 'Belum ada fasilitas tercatat' }}</td>
                     <td><span class="{{ $room->statusClass() }}">{{ $room->statusLabel() }}</span></td>
                     <td>
                         <form method="POST" action="{{ route('admin.rooms.status', $room) }}" class="inline-actions">

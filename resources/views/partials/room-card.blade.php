@@ -1,6 +1,7 @@
 <article class="type-card room-card">
     <div class="type-media room-photo">
-        <img src="{{ $room->photoUrl() }}" alt="{{ $room->name }} — {{ $room->type }} di Kos Grahayana">
+        <img src="{{ $room->photoUrl() }}" alt="{{ $room->name }}, {{ $room->type }} di Kos Grahayana"
+             width="800" height="600" loading="lazy" decoding="async">
         <span class="{{ $room->statusClass() }}">{{ $room->statusLabel() }}</span>
     </div>
     <div class="type-body room-body">

@@ -31,7 +31,7 @@
                             <td>{{ $reservation->start_date->translatedFormat('d M Y') }}</td>
                             <td>{{ $reservation->duration_months }} bulan</td>
                             <td><span class="badge badge-reservation-{{ $reservation->status }}">{{ $reservation->statusLabel() }}</span></td>
-                            <td>{{ $reservation->admin_note ?: '—' }}</td>
+                            <td>{{ $reservation->admin_note ?: 'Belum ada catatan' }}</td>
                         </tr>
                     @endforeach
                 </tbody>

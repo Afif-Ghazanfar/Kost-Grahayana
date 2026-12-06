@@ -61,4 +61,18 @@
             }
         });
     }
+
+    // Keadaan "sedang mengirim" pada formulir: tombol terkunci dan berganti label,
+    // supaya pengguna tahu kiriman sedang diproses dan tidak mengirim dua kali.
+    document.querySelectorAll('form').forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            if (event.defaultPrevented) { return; }        // dibatalkan dialog konfirmasi
+            if (!form.checkValidity()) { return; }         // serahkan ke validasi bawaan
+            var tombol = form.querySelector('button[type="submit"], input[type="submit"]');
+            if (!tombol || tombol.disabled) { return; }
+            tombol.disabled = true;
+            tombol.dataset.label = tombol.textContent;
+            tombol.textContent = 'Mengirim...';
+        });
+    });
 })();

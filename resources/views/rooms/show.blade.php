@@ -1,13 +1,14 @@
 @extends('layouts.public')
 
-@section('title', $room->name.' — '.$room->type)
+@section('title', $room->name.' | '.$room->type)
 
 @section('content')
 <section class="band">
     <div class="container detail-grid reveal">
         <div>
             <div class="split-media">
-                <img src="{{ $room->photoUrl() }}" alt="{{ $room->name }} — {{ $room->type }} di Kos Grahayana">
+                <img src="{{ $room->photoUrl() }}" alt="{{ $room->name }}, {{ $room->type }} di Kos Grahayana"
+                     width="800" height="600" fetchpriority="high" decoding="async">
             </div>
             <div class="type-list" style="margin-top:22px">
                 <span class="section-label">Detail Kamar</span>
@@ -26,7 +27,7 @@
             <h3 style="margin-top:24px">Termasuk Tanpa Biaya Tambahan</h3>
             <ul class="type-list">
                 @foreach (config('kos.facilities') as $facility)
-                    <li>{{ $facility['name'] }} — {{ $facility['note'] }}</li>
+                    <li>{{ $facility['name'] }}: {{ $facility['note'] }}</li>
                 @endforeach
             </ul>
         </div>

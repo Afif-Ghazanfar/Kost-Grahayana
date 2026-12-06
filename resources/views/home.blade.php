@@ -6,24 +6,24 @@
 
 {{-- HERO --}}
 <section class="hero-media">
+    <img class="hero-photo" src="{{ asset(config('kos.images.wide')) }}"
+         alt="Bangunan Kos Grahayana dua lantai dengan balkon dan rooftop"
+         width="1448" height="814" fetchpriority="high" decoding="async">
     <div class="hero-media-inner">
         <span class="hero-kicker">{{ $stats['total'] }} kamar &middot; sewa bulanan</span>
         <h1 class="hero-title">Kos di cluster Grahayana</h1>
         <p class="hero-sub">
             Dua tipe kamar dengan harga tetap. Air minum, gas memasak, dapur, kulkas, dan WiFi
-            included.
+            sudah termasuk.
         </p>
         <div class="hero-price">
-            <div class="price-item">
-                <span>Kamar mandi luar</span>
-                <strong>Rp 1.600.000</strong>
-                <em>per bulan</em>
-            </div>
-            <div class="price-item">
-                <span>Kamar mandi dalam</span>
-                <strong>Rp 1.600.000</strong>
-                <em>per bulan</em>
-            </div>
+            @foreach (config('kos.room_types') as $type)
+                <div class="price-item">
+                    <span>{{ $type['name'] }}</span>
+                    <strong>Rp {{ number_format((float) $type['price'], 0, ',', '.') }}</strong>
+                    <em>per bulan</em>
+                </div>
+            @endforeach
         </div>
         <div class="hero-actions">
             <a class="btn btn-gold btn-lg" href="{{ route('rooms.index') }}">Lihat Kamar Tersedia</a>
@@ -60,7 +60,8 @@
                 @endphp
                 <article class="type-card">
                     <div class="type-media">
-                        <img src="{{ asset(config('kos.images.card')) }}" alt="{{ $type['name'] }} di Kos Grahayana">
+                        <img src="{{ asset(config('kos.images.card')) }}" alt="{{ $type['name'] }} di Kos Grahayana"
+                             width="1448" height="965" loading="lazy" decoding="async">
                         <span class="badge {{ $available > 0 ? 'badge-tersedia' : 'badge-terisi' }}">
                             {{ $available > 0 ? $available.' kamar tersedia' : 'Penuh' }}
                         </span>
@@ -111,7 +112,8 @@
 <section class="band band-beige" id="lokasi">
     <div class="container split reveal">
         <div class="split-media">
-            <img src="{{ asset(config('kos.images.wide')) }}" alt="Bangunan Kos Grahayana di Cluster Grahayana">
+            <img src="{{ asset(config('kos.images.wide')) }}" alt="Bangunan Kos Grahayana di Cluster Grahayana"
+                 width="1448" height="814" loading="lazy" decoding="async">
         </div>
         <div>
             <span class="section-label">Lokasi &amp; Bangunan</span>
@@ -212,7 +214,7 @@
         <div>
             <span class="section-label">Langkah Berikutnya</span>
             <h2 class="band-title" style="max-width:24ch">Pilih kamar hari ini, tempati sesuai tanggal yang Anda mau</h2>
-            <p class="band-lead">Pengajuan diverifikasi pengelola pada hari yang sama pada jam kerja.</p>
+            <p class="band-lead">Pengajuan diperiksa pengelola pada jam kerja, lalu Anda dihubungi lewat WhatsApp.</p>
         </div>
         <div class="hero-actions">
             <a class="btn btn-gold btn-lg" href="{{ route('rooms.index') }}">Lihat Kamar</a>

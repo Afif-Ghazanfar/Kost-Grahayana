@@ -28,7 +28,7 @@ class SendRentReminders extends Command
 
         foreach ($tenancies as $tenancy) {
             $this->warn(sprintf(
-                'PENGINGAT H-%d: %s (%s) berakhir %s — kamar %s',
+                'PENGINGAT H-%d: %s (%s) berakhir %s, kamar %s',
                 $tenancy->daysLeft(),
                 $tenancy->user->name,
                 $tenancy->user->email,

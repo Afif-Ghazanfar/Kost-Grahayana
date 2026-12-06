@@ -56,7 +56,7 @@
             <div><dt>Periode</dt><dd>{{ $payment->periodLabel() }}</dd></div>
             <div><dt>Nominal</dt><dd><strong>Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</strong></dd></div>
             <div><dt>Jatuh tempo</dt><dd>{{ $payment->due_date->translatedFormat('d F Y') }}</dd></div>
-            <div><dt>Kamar</dt><dd>{{ $tenancy?->room?->code ?? '—' }}</dd></div>
+            <div><dt>Kamar</dt><dd>{{ $tenancy?->room?->code ?? 'Belum tercatat' }}</dd></div>
             @if ($activeInvoice)
                 <div><dt>Invoice DOKU</dt><dd>{{ $activeInvoice }}</dd></div>
             @endif

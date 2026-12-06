@@ -171,7 +171,7 @@
                         <small class="muted">{{ $tenancy->user->phone }}</small>
                     </td>
                     <td>{{ $tenancy->room->code }}</td>
-                    <td class="nowrap">{{ $tenancy->start_date->translatedFormat('d M Y') }} — {{ $tenancy->end_date->translatedFormat('d M Y') }}</td>
+                    <td class="nowrap">{{ $tenancy->start_date->translatedFormat('d M Y') }} sampai {{ $tenancy->end_date->translatedFormat('d M Y') }}</td>
                     <td class="nowrap">Rp {{ number_format((float) $tenancy->monthly_price, 0, ',', '.') }}</td>
                     <td>
                         <span class="badge badge-{{ $tenancy->status === 'aktif' ? 'tersedia' : ($tenancy->status === 'dibatalkan' ? 'dibatalkan' : 'terisi') }}">{{ $tenancy->statusLabel() }}</span>
@@ -182,7 +182,7 @@
                             <span class="badge badge-warning">H-{{ $tenancy->daysLeft() }}</span>
                         @endif
                     </td>
-                    <td class="nowrap">{{ $tenancy->status === 'aktif' ? $tenancy->daysLeft().' hari' : '—' }}</td>
+                    <td class="nowrap">{{ $tenancy->status === 'aktif' ? $tenancy->daysLeft().' hari' : 'Selesai' }}</td>
                     <td class="nowrap">
                         @if ($tenancy->status === 'aktif')
                             <form method="POST" action="{{ route('admin.tenants.tenancy.end', $tenancy) }}"
@@ -203,7 +203,7 @@
                                 </form>
                             </details>
                         @else
-                            <span class="muted">—</span>
+                            <span class="muted">Tidak ada tindakan</span>
                         @endif
                     </td>
                 </tr>
