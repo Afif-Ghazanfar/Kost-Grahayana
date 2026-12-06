@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Schema;
 
 class Payment extends Model
 {
@@ -20,6 +21,7 @@ class Payment extends Model
     protected $fillable = [
         'tenancy_id', 'user_id', 'period', 'amount', 'due_date', 'status',
         'method', 'proof', 'paid_at', 'verified_at', 'verified_by', 'admin_note',
+        'gateway_invoice', 'gateway_url', 'gateway_expired_at',
     ];
 
     protected function casts(): array
@@ -28,6 +30,7 @@ class Payment extends Model
             'due_date' => 'date',
             'paid_at' => 'datetime',
             'verified_at' => 'datetime',
+            'gateway_expired_at' => 'datetime',
             'amount' => 'decimal:2',
         ];
     }
@@ -64,6 +67,22 @@ class Payment extends Model
     public function isPaid(): bool
     {
         return $this->status === 'lunas';
+    }
+
+    public function isGatewayPaid(): bool
+    {
+        return $this->isPaid() && str_starts_with((string) $this->method, 'doku');
+    }
+
+    public function hasActiveGatewayLink(): bool
+    {
+        return filled($this->gateway_url)
+            && (! $this->gateway_expired_at || $this->gateway_expired_at->isFuture());
+    }
+
+    public static function hasGatewayColumns(): bool
+    {
+        return Schema::hasColumn('payments', 'gateway_invoice');
     }
 
     public function isOverdue(): bool

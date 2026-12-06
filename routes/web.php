@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DokuPaymentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\RoomController;
@@ -59,6 +60,9 @@ Route::middleware(['auth', 'role:penghuni'])->prefix('penghuni')->name('tenant.'
     Route::get('/pembayaran', [TenantController::class, 'payments'])->name('payments');
     Route::post('/pembayaran/{payment}/bukti', [TenantController::class, 'uploadProof'])->name('payments.proof');
     Route::get('/pembayaran/online/{payment}', [TenantController::class, 'onlinePayment'])->name('payments.online');
+    Route::post('/pembayaran/online/{payment}/checkout', [DokuPaymentController::class, 'checkout'])->name('payments.doku.checkout');
+    Route::get('/pembayaran/online/{payment}/selesai', [DokuPaymentController::class, 'finish'])->name('payments.doku.finish');
+    Route::post('/pembayaran/online/{payment}/cek-status', [DokuPaymentController::class, 'checkStatus'])->name('payments.doku.status');
     Route::post('/pembatalan', [TenantController::class, 'requestCancellation'])->name('tenancy.cancel');
     Route::get('/laporan', [TenantController::class, 'tickets'])->name('tickets');
     Route::post('/laporan', [TenantController::class, 'storeTicket'])->name('tickets.store');

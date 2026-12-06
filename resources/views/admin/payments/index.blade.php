@@ -5,13 +5,22 @@
 @section('subheading', 'Verifikasi bukti transfer dan terbitkan tagihan bulanan.')
 
 @section('content')
+@php
+    $dokuReady = app(\App\Services\DokuService::class)->isConfigured();
+@endphp
 <div class="card gateway-card">
     <div>
-        <span class="badge badge-maintenance">{{ config('kos.gateway.note') }}</span>
-        <h2>{{ config('kos.gateway.label') }}</h2>
-        <p class="muted">{{ config('kos.gateway.detail') }} Penghuni melihat keterangan yang sama pada halaman tagihan mereka.</p>
+        @if ($dokuReady)
+            <span class="badge badge-lunas">Aktif &middot; QRIS &amp; Virtual Account</span>
+            <h2>Pembayaran Online (DOKU Checkout)</h2>
+            <p class="muted">Penghuni dapat membayar tagihan langsung via DOKU (QRIS, Virtual Account, Minimarket, PayLater) dan status otomatis tercatat Lunas di riwayat bawah.</p>
+        @else
+            <span class="badge badge-maintenance">{{ config('kos.gateway.note') }}</span>
+            <h2>{{ config('kos.gateway.label') }}</h2>
+            <p class="muted">{{ config('kos.gateway.detail') }} Penghuni melihat keterangan yang sama pada halaman tagihan mereka.</p>
+        @endif
     </div>
-    <span class="muted">{{ config('kos.gateway.provider') }}</span>
+    <span class="muted">{{ $dokuReady ? 'DOKU Payment Gateway (Aktif)' : config('kos.gateway.provider') }}</span>
 </div>
 
 <div class="card">

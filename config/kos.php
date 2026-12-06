@@ -98,25 +98,28 @@ return [
         'card' => 'images/grahayana-card.jpg',
     ],
 
-    // Payment gateway otomatis belum termasuk ruang lingkup pengembangan tahap ini.
+    // Konfigurasi pembayaran online melalui DOKU Checkout (aktif otomatis bila kredensial DOKU terisi di .env).
     'gateway' => [
-        'enabled' => false,
-        'label' => 'Pembayaran Online (Payment Gateway)',
-        'note' => 'Under Maintenance',
-        'detail' => 'Pembayaran daring sedang dalam pengembangan, jadi belum dapat dipakai. Seluruh '
-            .'tagihan tetap dibayar melalui transfer manual, lalu bukti transfer diunggah pada halaman ini.',
-        'provider' => 'Midtrans (belum diaktifkan)',
-        // Kunci disiapkan agar penyambungan Midtrans tinggal mengisi .env.
-        'midtrans' => [
-            'merchant_id' => env('MIDTRANS_MERCHANT_ID'),
-            'client_key' => env('MIDTRANS_CLIENT_KEY'),
-            'server_key' => env('MIDTRANS_SERVER_KEY'),
-            'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
+        'enabled' => (bool) env('DOKU_ENABLED', filled(env('DOKU_CLIENT_ID')) && filled(env('DOKU_SECRET_KEY'))),
+        'label' => 'Pembayaran Online (DOKU Checkout)',
+        'note' => (filled(env('DOKU_CLIENT_ID')) && filled(env('DOKU_SECRET_KEY')))
+            ? 'Aktif · QRIS & Virtual Account'
+            : 'Menunggu Konfigurasi Kunci',
+        'detail' => (filled(env('DOKU_CLIENT_ID')) && filled(env('DOKU_SECRET_KEY')))
+            ? 'Bayar tagihan sewa langsung dengan QRIS, Virtual Account bank, minimarket, atau PayLater. Status tagihan otomatis berubah menjadi Lunas setelah pembayaran berhasil.'
+            : 'Kredensial DOKU belum diisi pada server (.env). Selama belum aktif, tagihan dibayar melalui transfer manual lalu unggah bukti transfer.',
+        'provider' => (filled(env('DOKU_CLIENT_ID')) && filled(env('DOKU_SECRET_KEY')))
+            ? 'DOKU Payment Gateway (Aktif)'
+            : 'DOKU Payment Gateway (belum diisi di .env)',
+        'doku' => [
+            'base_url' => env('DOKU_BASE_URL', 'https://api.doku.com'),
+            'client_id' => env('DOKU_CLIENT_ID'),
+            'secret_key' => env('DOKU_SECRET_KEY'),
         ],
         'plan' => [
-            'Membayar tagihan langsung dari halaman tagihan tanpa transfer manual.',
-            'Status tagihan berubah otomatis setelah pembayaran berhasil.',
-            'Riwayat pembayaran online tersimpan bersama tagihan bulanan.',
+            'Pembayaran instan lewat QRIS (seluruh mobile banking & e-wallet) serta Virtual Account bank.',
+            'Status tagihan otomatis tercatat Lunas begitu pembayaran dikonfirmasi DOKU.',
+            'Transfer manual dan unggah bukti tetap tersedia sebagai alternatif.',
         ],
     ],
 ];

@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'doku' => [
+        'base_url' => env('DOKU_BASE_URL', 'https://api.doku.com'),
+        'client_id' => env('DOKU_CLIENT_ID'),
+        'secret_key' => env('DOKU_SECRET_KEY'),
+        'due_minutes' => (int) env('DOKU_PAYMENT_DUE_MINUTES', 60),
+    ],
+
 ];

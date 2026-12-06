@@ -104,9 +104,17 @@ class TenantController extends Controller
     {
         abort_unless($payment->user_id === $request->user()->id, 403);
 
+        $doku = app(\App\Services\DokuService::class);
+        $queryInvoice = trim((string) $request->query('invoice', ''));
+        $activeInvoice = ($doku->extractPaymentIdFromInvoice($queryInvoice) === $payment->id)
+            ? $queryInvoice
+            : $payment->gateway_invoice;
+
         return view('tenant.gateway', [
             'payment' => $payment,
             'tenancy' => $payment->tenancy,
+            'dokuReady' => $doku->isConfigured(),
+            'activeInvoice' => $activeInvoice,
         ]);
     }
 

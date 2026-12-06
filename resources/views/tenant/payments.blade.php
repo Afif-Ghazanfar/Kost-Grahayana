@@ -9,16 +9,25 @@
     $lateDays = fn ($payment) => (int) $payment->due_date->copy()->startOfDay()->diffInDays(now()->startOfDay(), false);
     $unpaid = $payments->where('status', '!=', 'lunas');
     $overdue = $unpaid->filter(fn ($payment) => $payment->isOverdue());
+    $dokuReady = app(\App\Services\DokuService::class)->isConfigured();
 @endphp
 <div class="card gateway-card">
     <div>
-        <span class="badge badge-maintenance">{{ config('kos.gateway.note') }}</span>
-        <h2>{{ config('kos.gateway.label') }}</h2>
-        <p class="muted">{{ config('kos.gateway.detail') }}</p>
+        @if ($dokuReady)
+            <span class="badge badge-lunas">Aktif &middot; QRIS &amp; Virtual Account</span>
+            <h2>Pembayaran Online (DOKU Checkout)</h2>
+            <p class="muted">Bayar langsung menggunakan QRIS, Virtual Account bank, minimarket, atau PayLater dengan verifikasi otomatis.</p>
+        @else
+            <span class="badge badge-maintenance">{{ config('kos.gateway.note') }}</span>
+            <h2>{{ config('kos.gateway.label') }}</h2>
+            <p class="muted">{{ config('kos.gateway.detail') }}</p>
+        @endif
     </div>
     <div class="list-actions">
         @if ($unpaid->isNotEmpty())
-            <a class="btn btn-outline" href="{{ route('tenant.payments.online', $unpaid->first()) }}">Lihat Opsi Bayar Online</a>
+            <a class="btn {{ $dokuReady ? 'btn-gold' : 'btn-outline' }}" href="{{ route('tenant.payments.online', $unpaid->first()) }}">
+                {{ $dokuReady ? 'Bayar Online Sekarang' : 'Lihat Opsi Bayar Online' }}
+            </a>
         @else
             <button class="btn btn-disabled" type="button" disabled>Tidak ada tagihan terbuka</button>
         @endif
@@ -95,10 +104,18 @@
                 </p>
 
                 @if ($payment->status === 'lunas')
-                    <span class="badge badge-lunas">Terverifikasi pengelola</span>
+                    <span class="badge badge-lunas">
+                        {{ $payment->isGatewayPaid() ? 'Lunas otomatis (DOKU)' : 'Terverifikasi pengelola' }}
+                    </span>
                 @else
                     @if ($payment->status === 'menunggu_verifikasi')
                         <p class="muted">Bukti sudah dikirim dan sedang diperiksa pengelola. Unggah ulang hanya jika berkas sebelumnya salah.</p>
+                    @elseif ($dokuReady)
+                        <div class="form-actions" style="margin-bottom:12px">
+                            <a class="btn btn-primary btn-sm" href="{{ route('tenant.payments.online', $payment) }}">
+                                Bayar Online via DOKU (QRIS / VA)
+                            </a>
+                        </div>
                     @endif
                     <form class="upload-form" method="POST" action="{{ route('tenant.payments.proof', $payment) }}" enctype="multipart/form-data">
                         @csrf
@@ -108,9 +125,11 @@
                         </div>
                         <button class="btn btn-gold btn-sm" type="submit">Unggah Bukti</button>
                     </form>
-                    <p style="margin-top:10px">
-                        <a class="link-gold" href="{{ route('tenant.payments.online', $payment) }}">Bayar online ({{ config('kos.gateway.note') }})</a>
-                    </p>
+                    @if (! $dokuReady)
+                        <p style="margin-top:10px">
+                            <a class="link-gold" href="{{ route('tenant.payments.online', $payment) }}">Bayar online ({{ config('kos.gateway.note') }})</a>
+                        </p>
+                    @endif
                 @endif
             </div>
         @endforeach
