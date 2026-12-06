@@ -4,7 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('kos.name') }}@hasSection('title') | @yield('title')@endif</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @php
+        $cssVer = substr(@md5_file(public_path('css/app.css')) ?: '1', 0, 10);
+        $jsVer = substr(@md5_file(public_path('js/app.js')) ?: '1', 0, 10);
+    @endphp
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ $cssVer }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
@@ -47,7 +51,7 @@
         </nav>
     </aside>
 
-    <div class="panel-main">
+    <main class="panel-main">
         <header class="panel-top">
             <div>
                 <h1>@yield('heading', 'Panel')</h1>
@@ -71,7 +75,8 @@
 
         @include('partials.flash')
         @yield('content')
-    </div>
+    </main>
 </div>
+<script src="{{ asset('js/app.js') }}?v={{ $jsVer }}" defer></script>
 </body>
 </html>

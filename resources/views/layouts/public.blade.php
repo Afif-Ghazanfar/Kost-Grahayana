@@ -5,7 +5,11 @@
     <script>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('kos.name') }}@hasSection('title') | @yield('title')@endif</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @php
+        $cssVer = substr(@md5_file(public_path('css/app.css')) ?: '1', 0, 10);
+        $jsVer = substr(@md5_file(public_path('js/app.js')) ?: '1', 0, 10);
+    @endphp
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ $cssVer }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="256x256" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
@@ -61,9 +65,12 @@
             @endauth
         </div>
         <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span class="nav-toggle-bars" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="nav-toggle-label">Menu</span>
         </button>
     </div>
 
@@ -113,20 +120,20 @@
             <p class="muted">Dua tipe kamar: Kamar Mandi Luar dan Kamar Mandi Dalam.</p>
         </div>
         <div>
-            <h4>Kamar</h4>
+            <h2 class="footer-heading">Kamar</h2>
             <a href="{{ route('rooms.index') }}">Semua kamar</a>
             <a href="{{ route('rooms.index', ['type' => 'Kamar Mandi Luar']) }}">Kamar Mandi Luar</a>
             <a href="{{ route('rooms.index', ['type' => 'Kamar Mandi Dalam']) }}">Kamar Mandi Dalam</a>
             <a href="{{ route('rooms.index', ['status' => 'tersedia']) }}">Yang masih tersedia</a>
         </div>
         <div>
-            <h4>Penghuni</h4>
+            <h2 class="footer-heading">Penghuni</h2>
             <a href="{{ route('login') }}">Masuk area penghuni</a>
             <a href="{{ route('reservations.track') }}">Lacak reservasi</a>
             <a href="{{ route('register') }}">Daftar akun calon penyewa</a>
         </div>
         <div>
-            <h4>Kontak Pengelola</h4>
+            <h2 class="footer-heading">Kontak Pengelola</h2>
             <a href="https://wa.me/{{ config('kos.whatsapp') }}" target="_blank" rel="noopener">WhatsApp {{ config('kos.whatsapp_display') }}</a>
             <a href="mailto:{{ config('kos.email') }}">{{ config('kos.email') }}</a>
             <p class="muted">Kunjungan kamar dengan janji lewat WhatsApp, setiap hari 08.00–20.00.</p>
@@ -136,6 +143,6 @@
         <span>&copy; {{ date('Y') }} {{ config('kos.name') }} &middot; Sistem Informasi Manajemen Kos</span>
     </div>
 </footer>
-    <script src="{{ asset('js/app.js') }}" defer></script>
+    <script src="{{ asset('js/app.js') }}?v={{ $jsVer }}" defer></script>
 </body>
 </html>

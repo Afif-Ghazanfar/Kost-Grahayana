@@ -17,14 +17,14 @@
                 <p>{{ $room->description }}</p>
             </div>
 
-            <h3 style="margin-top:24px">Isi Kamar</h3>
+            <h2 class="detail-subhead">Isi Kamar</h2>
             <ul class="type-list">
                 @foreach ($room->facilityList() as $facility)
                     <li>{{ $facility }}</li>
                 @endforeach
             </ul>
 
-            <h3 style="margin-top:24px">Termasuk Tanpa Biaya Tambahan</h3>
+            <h2 class="detail-subhead">Termasuk Tanpa Biaya Tambahan</h2>
             <ul class="type-list">
                 @foreach (config('kos.facilities') as $facility)
                     <li>{{ $facility['name'] }}: {{ $facility['note'] }}</li>

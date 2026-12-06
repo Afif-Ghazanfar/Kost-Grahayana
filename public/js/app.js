@@ -11,7 +11,7 @@
                     io.unobserve(entry.target);
                 }
             });
-        }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+        }, { rootMargin: '0px 0px -40px 0px', threshold: 0.01 });
 
         targets.forEach(function (el) { io.observe(el); });
     } else {
@@ -30,12 +30,16 @@
     var navToggle = document.querySelector('.nav-toggle');
     var mobileMenu = document.getElementById('mobile-menu');
     if (navToggle && mobileMenu) {
+        var navLabel = navToggle.querySelector('.nav-toggle-label');
         var setMenuOpen = function (open) {
             mobileMenu.hidden = !open;
             mobileMenu.classList.toggle('is-open', open);
             navToggle.classList.toggle('is-open', open);
             navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
             navToggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+            if (navLabel) {
+                navLabel.textContent = open ? 'Tutup' : 'Menu';
+            }
         };
 
         navToggle.addEventListener('click', function () {

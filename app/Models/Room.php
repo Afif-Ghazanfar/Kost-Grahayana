@@ -60,7 +60,23 @@ class Room extends Model
 
     public function photoUrl(): string
     {
-        return $this->photo ? asset('uploads/'.$this->photo) : asset('images/room-placeholder.svg');
+        if (! $this->photo) {
+            return asset('images/room-placeholder.svg');
+        }
+
+        if (str_starts_with($this->photo, 'images/') || str_starts_with($this->photo, 'uploads/')) {
+            return asset($this->photo);
+        }
+
+        if (is_file(public_path('uploads/'.$this->photo))) {
+            return asset('uploads/'.$this->photo);
+        }
+
+        if (is_file(public_path('images/'.$this->photo))) {
+            return asset('images/'.$this->photo);
+        }
+
+        return asset('images/room-placeholder.svg');
     }
 
     public function scopeFilter(Builder $query, array $filters): Builder

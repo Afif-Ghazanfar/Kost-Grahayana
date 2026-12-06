@@ -100,10 +100,10 @@
     <div class="card">
         <div class="card-head"><h2>Metode pembayaran yang didukung</h2></div>
         <ul class="price-meta">
-            <li><strong>QRIS</strong> &mdash; Scan dari seluruh aplikasi mobile banking &amp; e-wallet (segera aktif setelah review QRIS selesai).</li>
-            <li><strong>Virtual Account Bank</strong> &mdash; BRI, BNI, BSI, BTN, CIMB Niaga, Permata, Danamon, Maybank, BJB, BNC, Sinarmas, DOKU VA.</li>
-            <li><strong>Minimarket</strong> &mdash; Pembayaran tunai di gerai Indomaret &amp; Alfa Group (Alfamart / Alfamidi).</li>
-            <li><strong>PayLater</strong> &mdash; Akulaku PayLater.</li>
+            <li><strong>QRIS</strong>: Scan dari seluruh aplikasi mobile banking &amp; e-wallet (segera aktif setelah review QRIS selesai).</li>
+            <li><strong>Virtual Account Bank</strong>: BRI, BNI, BSI, BTN, CIMB Niaga, Permata, Danamon, Maybank, BJB, BNC, Sinarmas, DOKU VA.</li>
+            <li><strong>Minimarket</strong>: Pembayaran tunai di gerai Indomaret &amp; Alfa Group (Alfamart / Alfamidi).</li>
+            <li><strong>PayLater</strong>: Akulaku PayLater.</li>
         </ul>
         <p class="muted" style="margin-top:12px">
             Verifikasi berjalan otomatis melalui sistem webhook DOKU tanpa perlu mengunggah bukti bayar.
