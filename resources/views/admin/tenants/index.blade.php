@@ -159,62 +159,64 @@
     <div class="card-head">
         <h2>Daftar kontrak sewa ({{ $tenancies->count() }})</h2>
     </div>
-    <table class="data-table">
-        <thead>
-            <tr><th>Penghuni</th><th>Kamar</th><th>Periode</th><th>Tarif</th><th>Status</th><th>Sisa Hari</th><th>Aksi</th></tr>
-        </thead>
-        <tbody>
-            @forelse ($tenancies as $tenancy)
-                <tr>
-                    <td>
-                        {{ $tenancy->user->name }}
-                        <small class="muted">{{ $tenancy->user->phone }}</small>
-                    </td>
-                    <td>{{ $tenancy->room->code }}</td>
-                    <td class="nowrap">{{ $tenancy->start_date->translatedFormat('d M Y') }} sampai {{ $tenancy->end_date->translatedFormat('d M Y') }}</td>
-                    <td class="nowrap">Rp {{ number_format((float) $tenancy->monthly_price, 0, ',', '.') }}</td>
-                    <td>
-                        <span class="badge badge-{{ $tenancy->status === 'aktif' ? 'tersedia' : ($tenancy->status === 'dibatalkan' ? 'dibatalkan' : 'terisi') }}">{{ $tenancy->statusLabel() }}</span>
-                        @if ($tenancy->hasCancelRequest())
-                            <span class="badge badge-ajuan">Ajuan batal</span>
-                        @endif
-                        @if ($tenancy->status === 'aktif' && $tenancy->daysLeft() <= 7 && $tenancy->daysLeft() >= 0)
-                            <span class="badge badge-warning">H-{{ $tenancy->daysLeft() }}</span>
-                        @endif
-                    </td>
-                    <td class="nowrap">{{ $tenancy->status === 'aktif' ? $tenancy->daysLeft().' hari' : 'Selesai' }}</td>
-                    <td class="nowrap">
-                        @if ($tenancy->status === 'aktif')
-                            <form method="POST" action="{{ route('admin.tenants.tenancy.end', $tenancy) }}"
-                                  onsubmit="return confirm('Akhiri kontrak {{ $tenancy->user->name }}? Kamar {{ $tenancy->room->code }} kembali berstatus tersedia.');">
-                                @csrf @method('PATCH')
-                                <button class="btn btn-outline btn-sm" type="submit">Akhiri Kontrak</button>
-                            </form>
-                            <details class="cancel-box">
-                                <summary>Batalkan sewa</summary>
-                                <form method="POST" action="{{ route('admin.tenants.tenancy.cancel', $tenancy) }}"
-                                      onsubmit="return confirm('Batalkan sewa {{ $tenancy->user->name }} (kamar {{ $tenancy->room->code }})?');">
-                                    @csrf
-                                    <div class="field">
-                                        <label for="note-{{ $tenancy->id }}">Alasan pembatalan</label>
-                                        <textarea id="note-{{ $tenancy->id }}" name="cancel_note" rows="2" maxlength="500" minlength="5" required></textarea>
-                                    </div>
-                                    <button class="btn btn-danger btn-sm" type="submit">Kirim Pembatalan</button>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th>Penghuni</th><th>Kamar</th><th>Periode</th><th>Tarif</th><th>Status</th><th>Sisa Hari</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+                @forelse ($tenancies as $tenancy)
+                    <tr>
+                        <td>
+                            {{ $tenancy->user->name }}
+                            <small class="muted">{{ $tenancy->user->phone }}</small>
+                        </td>
+                        <td>{{ $tenancy->room->code }}</td>
+                        <td class="nowrap">{{ $tenancy->start_date->translatedFormat('d M Y') }} sampai {{ $tenancy->end_date->translatedFormat('d M Y') }}</td>
+                        <td class="nowrap">Rp {{ number_format((float) $tenancy->monthly_price, 0, ',', '.') }}</td>
+                        <td>
+                            <span class="badge badge-{{ $tenancy->status === 'aktif' ? 'tersedia' : ($tenancy->status === 'dibatalkan' ? 'dibatalkan' : 'terisi') }}">{{ $tenancy->statusLabel() }}</span>
+                            @if ($tenancy->hasCancelRequest())
+                                <span class="badge badge-ajuan">Ajuan batal</span>
+                            @endif
+                            @if ($tenancy->status === 'aktif' && $tenancy->daysLeft() <= 7 && $tenancy->daysLeft() >= 0)
+                                <span class="badge badge-warning">H-{{ $tenancy->daysLeft() }}</span>
+                            @endif
+                        </td>
+                        <td class="nowrap">{{ $tenancy->status === 'aktif' ? $tenancy->daysLeft().' hari' : 'Selesai' }}</td>
+                        <td class="nowrap">
+                            @if ($tenancy->status === 'aktif')
+                                <form method="POST" action="{{ route('admin.tenants.tenancy.end', $tenancy) }}"
+                                      onsubmit="return confirm('Akhiri kontrak {{ $tenancy->user->name }}? Kamar {{ $tenancy->room->code }} kembali berstatus tersedia.');">
+                                    @csrf @method('PATCH')
+                                    <button class="btn btn-outline btn-sm" type="submit">Akhiri Kontrak</button>
                                 </form>
-                            </details>
-                        @else
-                            <span class="muted">Tidak ada tindakan</span>
-                        @endif
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="7">
-                        <p class="empty-state">Belum ada kontrak sewa. Tambahkan penghuni dan pastikan ada kamar yang belum terisi, lalu buat kontrak lewat formulir Buat kontrak sewa di atas.</p>
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+                                <details class="cancel-box">
+                                    <summary>Batalkan sewa</summary>
+                                    <form method="POST" action="{{ route('admin.tenants.tenancy.cancel', $tenancy) }}"
+                                          onsubmit="return confirm('Batalkan sewa {{ $tenancy->user->name }} (kamar {{ $tenancy->room->code }})?');">
+                                        @csrf
+                                        <div class="field">
+                                            <label for="note-{{ $tenancy->id }}">Alasan pembatalan</label>
+                                            <textarea id="note-{{ $tenancy->id }}" name="cancel_note" rows="2" maxlength="500" minlength="5" required></textarea>
+                                        </div>
+                                        <button class="btn btn-danger btn-sm" type="submit">Kirim Pembatalan</button>
+                                    </form>
+                                </details>
+                            @else
+                                <span class="muted">Tidak ada tindakan</span>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="7">
+                            <p class="empty-state">Belum ada kontrak sewa. Tambahkan penghuni dan pastikan ada kamar yang belum terisi, lalu buat kontrak lewat formulir Buat kontrak sewa di atas.</p>
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 @endsection
