@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             'phone' => '081234567890',
             'password' => 'password',
             'role' => User::ROLE_ADMIN,
+            'email_verified_at' => now(),
         ]);
 
         $types = [
@@ -62,6 +63,7 @@ class DatabaseSeeder extends Seeder
                 'phone' => $phone,
                 'password' => 'password',
                 'role' => User::ROLE_PENGHUNI,
+                'email_verified_at' => now(),
             ]);
 
             $room = $rooms[$roomIdx];
@@ -110,6 +112,7 @@ class DatabaseSeeder extends Seeder
             'phone' => '081377700044',
             'password' => 'password',
             'role' => User::ROLE_TAMU,
+            'email_verified_at' => now(),
         ]);
 
         \App\Models\Reservation::create([

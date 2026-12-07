@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Schema;
 
 class Tenancy extends Model
 {
@@ -22,6 +23,7 @@ class Tenancy extends Model
         'user_id', 'room_id', 'reservation_id', 'start_date',
         'end_date', 'monthly_price', 'status',
         'cancel_requested_at', 'cancel_reason', 'cancel_note', 'cancelled_at', 'cancelled_by',
+        'last_reminder_key', 'last_reminded_at',
     ];
 
     protected function casts(): array
@@ -32,6 +34,7 @@ class Tenancy extends Model
             'monthly_price' => 'decimal:2',
             'cancel_requested_at' => 'datetime',
             'cancelled_at' => 'datetime',
+            'last_reminded_at' => 'datetime',
         ];
     }
 
@@ -72,7 +75,12 @@ class Tenancy extends Model
 
     public function daysLeft(): int
     {
-        return (int) now()->startOfDay()->diffInDays($this->end_date, false);
+        return (int) now()->startOfDay()->diffInDays($this->end_date->copy()->startOfDay(), false);
+    }
+
+    public static function hasReminderColumns(): bool
+    {
+        return Schema::hasColumn('tenancies', 'last_reminder_key');
     }
 
     public function scopeActive(Builder $query): Builder

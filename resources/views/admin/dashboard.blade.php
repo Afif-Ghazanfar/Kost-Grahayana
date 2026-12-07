@@ -134,9 +134,15 @@
         <div class="ticket-head">
             <div>
                 <strong>Kontrak berakhir dalam 7 hari</strong>
-                <small class="muted">Hubungi penghuni untuk konfirmasi perpanjangan, atau akhiri kontrak bila kamar tidak dilanjutkan.</small>
+                <small class="muted">Email pengingat otomatis dikirim ke Gmail penghuni pada H-7, H-3, dan H-1 pukul 07.00 WIB.</small>
             </div>
-            <span class="badge badge-warning">{{ $endingSoon->count() }}</span>
+            <div class="list-actions">
+                <span class="badge badge-warning">{{ $endingSoon->count() }}</span>
+                <form method="POST" action="{{ route('admin.reminders.send') }}">
+                    @csrf
+                    <button class="btn btn-outline btn-sm" type="submit">Kirim Pengingat Sekarang</button>
+                </form>
+            </div>
         </div>
         @forelse ($endingSoon as $tenancy)
             <div class="list-row">
@@ -146,6 +152,9 @@
                         kamar {{ $tenancy->room->code }}
                         &middot; berakhir {{ $tenancy->end_date->translatedFormat('d M Y') }}
                         &middot; sisa {{ $tenancy->daysLeft() }} hari
+                        @if ($tenancy->last_reminded_at)
+                            &middot; email terkirim {{ $tenancy->last_reminded_at->translatedFormat('d M H:i') }}
+                        @endif
                     </small>
                 </div>
                 <a class="btn btn-outline btn-sm" href="{{ route('admin.tenants.index') }}">Buka kontrak</a>

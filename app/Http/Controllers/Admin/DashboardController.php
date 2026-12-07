@@ -9,6 +9,8 @@ use App\Models\Reservation;
 use App\Models\Room;
 use App\Models\Tenancy;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Artisan;
 
 class DashboardController extends Controller
 {
@@ -34,5 +36,16 @@ class DashboardController extends Controller
             'openTickets' => MaintenanceTicket::with(['user', 'room'])->whereIn('status', ['pending', 'diproses'])->latest()->get(),
             'endingSoon' => Tenancy::with(['user', 'room'])->endingSoon(7)->orderBy('end_date')->get(),
         ]);
+    }
+
+    public function sendReminders(): RedirectResponse
+    {
+        Artisan::call('kos:ingatkan-sewa', ['--milestone' => '7,3,1']);
+        $output = trim(Artisan::output());
+
+        return back()->with(
+            'success',
+            'Pengecekan pengingat masa sewa (H-7, H-3, H-1) selesai dijalankan. '.$output
+        );
     }
 }

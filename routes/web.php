@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DokuPaymentController;
+use App\Http\Controllers\EmailVerificationOtpController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\RoomController;
@@ -41,10 +42,22 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 /*
 |--------------------------------------------------------------------------
-| Reservasi (UC-08) - perlu akun calon penyewa
+| Verifikasi Email OTP (Calon Penyewa / Penghuni)
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
+    Route::get('/verifikasi-email', [EmailVerificationOtpController::class, 'show'])->name('verification.otp.notice');
+    Route::post('/verifikasi-email', [EmailVerificationOtpController::class, 'verify'])->name('verification.otp.verify');
+    Route::post('/verifikasi-email/kirim-ulang', [EmailVerificationOtpController::class, 'resend'])->name('verification.otp.resend');
+    Route::patch('/verifikasi-email/ubah-email', [EmailVerificationOtpController::class, 'updateEmail'])->name('verification.otp.email');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Reservasi (UC-08) - perlu akun calon penyewa terverifikasi OTP
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'verified.otp'])->group(function () {
     Route::get('/reservasi/{room}', [ReservationController::class, 'create'])->name('reservations.create');
     Route::post('/reservasi', [ReservationController::class, 'store'])->name('reservations.store');
     Route::get('/reservasi-saya', [ReservationController::class, 'index'])->name('reservations.index');
@@ -55,7 +68,7 @@ Route::middleware('auth')->group(function () {
 | Area Penghuni (UC-11 .. UC-15)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'role:penghuni'])->prefix('penghuni')->name('tenant.')->group(function () {
+Route::middleware(['auth', 'verified.otp', 'role:penghuni'])->prefix('penghuni')->name('tenant.')->group(function () {
     Route::get('/', [TenantController::class, 'dashboard'])->name('dashboard');
     Route::get('/pembayaran', [TenantController::class, 'payments'])->name('payments');
     Route::post('/pembayaran/{payment}/bukti', [TenantController::class, 'uploadProof'])->name('payments.proof');
@@ -75,6 +88,7 @@ Route::middleware(['auth', 'role:penghuni'])->prefix('penghuni')->name('tenant.'
 */
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/pengingat-sewa/kirim', [Admin\DashboardController::class, 'sendReminders'])->name('reminders.send');
 
     Route::get('/kamar', [Admin\RoomController::class, 'index'])->name('rooms.index');
     Route::get('/kamar/tambah', [Admin\RoomController::class, 'create'])->name('rooms.create');

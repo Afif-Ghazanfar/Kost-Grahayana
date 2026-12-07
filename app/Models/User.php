@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Schema;
 
 class User extends Authenticatable
 {
@@ -15,16 +16,32 @@ class User extends Authenticatable
     public const ROLE_PENGHUNI = 'penghuni';
     public const ROLE_TAMU = 'tamu';
 
-    protected $fillable = ['name', 'email', 'phone', 'password', 'role'];
+    protected $fillable = [
+        'name', 'email', 'phone', 'password', 'role',
+        'email_verified_at', 'email_otp_code', 'email_otp_expires_at', 'email_otp_attempts', 'email_otp_sent_at',
+    ];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'email_otp_code'];
 
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
+            'email_otp_expires_at' => 'datetime',
+            'email_otp_sent_at' => 'datetime',
+            'email_otp_attempts' => 'integer',
             'password' => 'hashed',
         ];
+    }
+
+    public function hasVerifiedEmailOtp(): bool
+    {
+        return $this->isAdmin() || $this->email_verified_at !== null;
+    }
+
+    public static function hasOtpColumns(): bool
+    {
+        return Schema::hasColumn('users', 'email_otp_code');
     }
 
     public function isAdmin(): bool

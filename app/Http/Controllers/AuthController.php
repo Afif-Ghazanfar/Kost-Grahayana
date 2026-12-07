@@ -27,6 +27,16 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        if (! $request->user()->hasVerifiedEmailOtp()) {
+            $user = $request->user();
+            if (! $user->email_otp_expires_at || $user->email_otp_expires_at->isPast()) {
+                app(EmailVerificationOtpController::class)->issueAndSendOtp($user);
+            }
+
+            return redirect()->route('verification.otp.notice')
+                ->with('success', 'Silakan masukkan kode OTP 6 angka yang dikirim ke '.$user->email.' untuk menyelesaikan aktivasi akun.');
+        }
+
         return redirect()->intended($this->homeFor($request->user()))
             ->with('success', 'Selamat datang, '.$request->user()->name.'.');
     }
@@ -45,12 +55,21 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(6)],
         ]);
 
-        $user = User::create($data + ['role' => User::ROLE_TAMU]);
+        $user = User::create($data + [
+            'role' => User::ROLE_TAMU,
+            'email_verified_at' => null,
+        ]);
 
         Auth::login($user);
 
-        return redirect()->route('rooms.index')
-            ->with('success', 'Akun berhasil dibuat. Silakan pilih kamar dan ajukan reservasi.');
+        $sent = app(EmailVerificationOtpController::class)->issueAndSendOtp($user);
+
+        return redirect()->route('verification.otp.notice')->with(
+            $sent ? 'success' : 'error',
+            $sent
+                ? 'Akun dibuat. Masukkan kode OTP 6 angka yang baru dikirim ke '.$user->email.'.'
+                : 'Akun dibuat, tetapi pengiriman kode OTP ke '.$user->email.' gagal. Periksa atau perbaiki alamat email Anda di bawah ini.'
+        );
     }
 
     public function logout(Request $request)

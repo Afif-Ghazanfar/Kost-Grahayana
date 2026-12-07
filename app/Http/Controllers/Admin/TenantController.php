@@ -36,7 +36,10 @@ class TenantController extends Controller
             'password' => ['required', 'string', 'min:6', 'max:40'],
         ]);
 
-        $user = User::create($data + ['role' => User::ROLE_PENGHUNI]);
+        $user = User::create($data + [
+            'role' => User::ROLE_PENGHUNI,
+            'email_verified_at' => now(),
+        ]);
 
         return back()->with('success', 'Penghuni '.$user->name.' ditambahkan. Password awal: '.$data['password']);
     }
