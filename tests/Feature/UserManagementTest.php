@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class UserManagementTest extends TestCase
@@ -196,6 +198,60 @@ class UserManagementTest extends TestCase
             $this->actingAs($actor)->post(route('admin.users.store'), [])->assertForbidden();
             $this->actingAs($actor)->patch(route('admin.users.role', $target), ['role' => User::ROLE_ADMIN])->assertForbidden();
             $this->actingAs($actor)->patch(route('admin.users.status', $target))->assertForbidden();
+        }
+    }
+
+    public function test_halaman_kelola_pengguna_tetap_aman_tanpa_kolom_is_active(): void
+    {
+        $admin = User::factory()->admin()->create(['name' => 'Admin Utama']);
+        $target = User::factory()->tamu()->create(['name' => 'Calon Penyewa']);
+
+        Schema::table('users', function (Blueprint $table): void {
+            try {
+                $table->dropIndex(['is_active']);
+            } catch (\Throwable) {
+            }
+            $table->dropColumn('is_active');
+        });
+
+        try {
+            $this->actingAs($admin)
+                ->get(route('admin.users.index'))
+                ->assertOk()
+                ->assertSee('Admin Utama')
+                ->assertSee('Calon Penyewa')
+                ->assertSee('php artisan migrate');
+
+            $this->actingAs($admin)
+                ->get(route('admin.users.create'))
+                ->assertOk();
+
+            $this->actingAs($admin)
+                ->post(route('admin.users.store'), [
+                    'name' => 'Akun Tanpa Kolom',
+                    'email' => 'tanpa.kolom@example.test',
+                    'phone' => '081234567890',
+                    'role' => User::ROLE_PENGHUNI,
+                    'password' => 'rahasia123',
+                ])
+                ->assertRedirect(route('admin.users.index'))
+                ->assertSessionHas('success');
+
+            $this->actingAs($admin)
+                ->patch(route('admin.users.role', $target), ['role' => User::ROLE_PENGHUNI])
+                ->assertSessionHas('success');
+
+            $this->assertSame(User::ROLE_PENGHUNI, $target->fresh()->role);
+
+            $this->actingAs($admin)
+                ->patch(route('admin.users.status', $target))
+                ->assertSessionHas('error');
+        } finally {
+            if (! Schema::hasColumn('users', 'is_active')) {
+                Schema::table('users', function (Blueprint $table): void {
+                    $table->boolean('is_active')->default(true)->index()->after('role');
+                });
+            }
         }
     }
 }

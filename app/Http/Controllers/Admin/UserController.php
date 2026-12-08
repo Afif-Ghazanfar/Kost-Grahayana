@@ -14,6 +14,7 @@ class UserController extends Controller
     public function index(Request $request)
     {
         $filters = $request->only(['q', 'role', 'status']);
+        $hasActiveColumn = User::hasActiveColumn();
 
         $users = User::query()
             ->when($filters['q'] ?? null, function ($query, string $term): void {
@@ -24,21 +25,25 @@ class UserController extends Controller
                 });
             })
             ->when($filters['role'] ?? null, fn ($query, string $role) => $query->where('role', $role))
-            ->when(($filters['status'] ?? null) === 'aktif', fn ($query) => $query->where('is_active', true))
-            ->when(($filters['status'] ?? null) === 'nonaktif', fn ($query) => $query->where('is_active', false))
+            ->when($hasActiveColumn && ($filters['status'] ?? null) === 'aktif', fn ($query) => $query->where('is_active', true))
+            ->when($hasActiveColumn && ($filters['status'] ?? null) === 'nonaktif', fn ($query) => $query->where('is_active', false))
+            ->when(! $hasActiveColumn && ($filters['status'] ?? null) === 'nonaktif', fn ($query) => $query->whereRaw('1 = 0'))
             ->orderByRaw("CASE role WHEN 'admin' THEN 0 WHEN 'penghuni' THEN 1 ELSE 2 END")
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString();
 
+        $totalUsers = User::count();
+
         return view('admin.users.index', [
             'users' => $users,
             'filters' => $filters,
             'roles' => User::ROLES,
+            'hasActiveColumn' => $hasActiveColumn,
             'stats' => [
-                'total' => User::count(),
-                'aktif' => User::where('is_active', true)->count(),
-                'nonaktif' => User::where('is_active', false)->count(),
+                'total' => $totalUsers,
+                'aktif' => $hasActiveColumn ? User::where('is_active', true)->count() : $totalUsers,
+                'nonaktif' => $hasActiveColumn ? User::where('is_active', false)->count() : 0,
                 'admin' => User::where('role', User::ROLE_ADMIN)->count(),
                 'penghuni' => User::where('role', User::ROLE_PENGHUNI)->count(),
                 'tamu' => User::where('role', User::ROLE_TAMU)->count(),
@@ -51,6 +56,7 @@ class UserController extends Controller
         return view('admin.users.form', [
             'user' => new User(['role' => User::ROLE_PENGHUNI, 'is_active' => true]),
             'roles' => User::ROLES,
+            'hasActiveColumn' => User::hasActiveColumn(),
         ]);
     }
 
@@ -58,15 +64,20 @@ class UserController extends Controller
     {
         $data = $request->validated();
 
-        $user = User::create([
+        $payload = [
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $data['phone'],
             'role' => $data['role'],
             'password' => $data['password'],
-            'is_active' => $request->has('is_active') ? $request->boolean('is_active') : true,
             'email_verified_at' => now(),
-        ]);
+        ];
+
+        if (User::hasActiveColumn()) {
+            $payload['is_active'] = $request->has('is_active') ? $request->boolean('is_active') : true;
+        }
+
+        $user = User::create($payload);
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Pengguna '.$user->name.' berhasil ditambahkan dengan peran '.$user->roleLabel().'.');
@@ -77,13 +88,17 @@ class UserController extends Controller
         return view('admin.users.form', [
             'user' => $user,
             'roles' => User::ROLES,
+            'hasActiveColumn' => User::hasActiveColumn(),
         ]);
     }
 
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
         $data = $request->validated();
-        $nextActive = $request->has('is_active') ? $request->boolean('is_active') : $user->isActive();
+        $hasActiveColumn = User::hasActiveColumn();
+        $nextActive = $hasActiveColumn
+            ? ($request->has('is_active') ? $request->boolean('is_active') : $user->isActive())
+            : true;
 
         if ($error = $this->guardAdminSafety($request->user(), $user, $data['role'], $nextActive)) {
             return back()->withInput()->with('error', $error);
@@ -94,8 +109,11 @@ class UserController extends Controller
             'email' => $data['email'],
             'phone' => $data['phone'],
             'role' => $data['role'],
-            'is_active' => $nextActive,
         ];
+
+        if ($hasActiveColumn) {
+            $updates['is_active'] = $nextActive;
+        }
 
         if (filled($data['password'] ?? null)) {
             $updates['password'] = $data['password'];
@@ -124,6 +142,10 @@ class UserController extends Controller
 
     public function toggleStatus(Request $request, User $user): RedirectResponse
     {
+        if (! User::hasActiveColumn()) {
+            return back()->with('error', 'Fitur aktif/nonaktif akun belum siap karena migrasi kolom is_active belum dijalankan di database. Jalankan php artisan migrate terlebih dahulu.');
+        }
+
         $nextActive = ! $user->isActive();
 
         if ($error = $this->guardAdminSafety($request->user(), $user, $user->role, $nextActive)) {
@@ -158,7 +180,7 @@ class UserController extends Controller
 
         if ($wasActiveAdmin && ! $remainsActiveAdmin) {
             $otherActiveAdmins = User::where('role', User::ROLE_ADMIN)
-                ->where('is_active', true)
+                ->when(User::hasActiveColumn(), fn ($query) => $query->where('is_active', true))
                 ->where('id', '!=', $target->id)
                 ->exists();
 

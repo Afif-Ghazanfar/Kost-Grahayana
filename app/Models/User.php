@@ -56,6 +56,11 @@ class User extends Authenticatable
         return Schema::hasColumn('users', 'email_otp_code');
     }
 
+    public static function hasActiveColumn(): bool
+    {
+        return Schema::hasColumn('users', 'is_active');
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;

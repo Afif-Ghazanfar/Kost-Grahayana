@@ -5,6 +5,9 @@
 @section('subheading', 'Tambah akun baru, ubah data, atur peran, dan aktifkan atau nonaktifkan akses masuk.')
 
 @section('content')
+@php
+    $hasActiveColumn = $hasActiveColumn ?? true;
+@endphp
 <div class="stat-grid">
     <div class="stat-card">
         <span>Total akun</span>
@@ -67,7 +70,11 @@
         <a class="btn btn-gold btn-sm" href="{{ route('admin.users.create') }}">Tambah Pengguna</a>
     </div>
 
-    <p class="notice">Mengubah peran pada kolom Ubah Peran langsung tersimpan ke database. Menonaktifkan akun otomatis mengeluarkan sesi pengguna jika sedang masuk.</p>
+    @if ($hasActiveColumn)
+        <p class="notice">Mengubah peran pada kolom Ubah Peran langsung tersimpan ke database. Menonaktifkan akun otomatis mengeluarkan sesi pengguna jika sedang masuk.</p>
+    @else
+        <p class="notice">Migrasi database untuk kolom status aktif (is_active) belum dijalankan di server ini, sehingga semua akun dianggap aktif. Jalankan php artisan migrate untuk mengaktifkan tombol Nonaktifkan/Aktifkan.</p>
+    @endif
 
     <div class="table-wrap">
         <table class="data-table">
@@ -121,6 +128,8 @@
                                 <a class="btn btn-outline btn-sm" href="{{ route('admin.users.edit', $account) }}">Ubah</a>
                                 @if ($isSelf)
                                     <span class="muted">Akun Anda</span>
+                                @elseif (! $hasActiveColumn)
+                                    <button class="btn btn-outline btn-sm btn-disabled" type="button" disabled title="Jalankan migrasi database terlebih dahulu">Nonaktifkan</button>
                                 @else
                                     <form method="POST" action="{{ route('admin.users.status', $account) }}" class="inline-actions"
                                           @if ($isActive)

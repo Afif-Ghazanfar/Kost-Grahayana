@@ -78,10 +78,17 @@
             </div>
             <div class="field">
                 <label for="is_active">Status akses masuk</label>
-                <select id="is_active" name="is_active" required>
-                    <option value="1" @selected((string) old('is_active', $user->isActive() ? '1' : '0') === '1')>Aktif (dapat masuk ke sistem)</option>
-                    <option value="0" @selected((string) old('is_active', $user->isActive() ? '1' : '0') === '0')>Nonaktif (akses masuk diblokir)</option>
-                </select>
+                @if ($hasActiveColumn ?? true)
+                    <select id="is_active" name="is_active" required>
+                        <option value="1" @selected((string) old('is_active', $user->isActive() ? '1' : '0') === '1')>Aktif (dapat masuk ke sistem)</option>
+                        <option value="0" @selected((string) old('is_active', $user->isActive() ? '1' : '0') === '0')>Nonaktif (akses masuk diblokir)</option>
+                    </select>
+                @else
+                    <select id="is_active" name="is_active" disabled>
+                        <option value="1" selected>Aktif (dapat masuk ke sistem)</option>
+                    </select>
+                    <small class="muted">Perubahan status memerlukan migrasi database (php artisan migrate).</small>
+                @endif
                 @error('is_active')
                     <p class="form-error">{{ $message }}</p>
                 @enderror
