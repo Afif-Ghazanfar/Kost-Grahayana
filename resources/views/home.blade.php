@@ -14,7 +14,7 @@
         <h1 class="hero-title">Kos di cluster Grahayana</h1>
         <p class="hero-sub">
             Dua tipe kamar dengan harga tetap. Air minum, gas memasak, dapur, kulkas, dan WiFi
-            sudah termasuk.
+            included.
         </p>
         <div class="hero-price">
             @foreach (config('kos.room_types') as $type)
@@ -57,10 +57,11 @@
             @foreach (config('kos.room_types') as $type)
                 @php
                     $available = $rooms->where('type', $type['name'])->where('status', 'tersedia')->count();
+                    $typePhoto = $typePhotos[$type['name']] ?? asset(config('kos.images.card'));
                 @endphp
                 <article class="type-card">
                     <div class="type-media">
-                        <img src="{{ asset(config('kos.images.card')) }}" alt="{{ $type['name'] }} di Kos Grahayana"
+                        <img src="{{ $typePhoto }}" alt="{{ $type['name'] }} di Kos Grahayana"
                              width="1448" height="965" loading="lazy" decoding="async">
                         <span class="badge {{ $available > 0 ? 'badge-tersedia' : 'badge-terisi' }}">
                             {{ $available > 0 ? $available.' kamar tersedia' : 'Penuh' }}

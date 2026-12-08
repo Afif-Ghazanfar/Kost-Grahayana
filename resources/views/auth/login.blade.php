@@ -19,9 +19,14 @@
                 <label for="password">Kata sandi</label>
                 <input type="password" id="password" name="password" required>
             </div>
-            <label class="checkbox">
-                <input type="checkbox" name="remember" value="1"> Ingat saya
-            </label>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+                <label class="checkbox" style="margin-bottom:0;">
+                    <input type="checkbox" name="remember" value="1"> Ingat saya
+                </label>
+                <a class="link-gold" style="font-size:13.5px;" href="{{ route('password.request', old('email') ? ['email' => old('email')] : []) }}">
+                    Lupa kata sandi?
+                </a>
+            </div>
             <button class="btn btn-primary btn-block btn-lg" type="submit">Masuk</button>
         </form>
 
