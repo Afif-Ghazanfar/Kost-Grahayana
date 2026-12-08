@@ -16,8 +16,14 @@ class User extends Authenticatable
     public const ROLE_PENGHUNI = 'penghuni';
     public const ROLE_TAMU = 'tamu';
 
+    public const ROLES = [
+        self::ROLE_ADMIN => 'Admin / Pemilik Kos',
+        self::ROLE_PENGHUNI => 'Penghuni',
+        self::ROLE_TAMU => 'Calon Penyewa',
+    ];
+
     protected $fillable = [
-        'name', 'email', 'phone', 'password', 'role',
+        'name', 'email', 'phone', 'password', 'role', 'is_active',
         'email_verified_at', 'email_otp_code', 'email_otp_expires_at', 'email_otp_attempts', 'email_otp_sent_at',
     ];
 
@@ -30,8 +36,14 @@ class User extends Authenticatable
             'email_otp_expires_at' => 'datetime',
             'email_otp_sent_at' => 'datetime',
             'email_otp_attempts' => 'integer',
+            'is_active' => 'boolean',
             'password' => 'hashed',
         ];
+    }
+
+    public function isActive(): bool
+    {
+        return $this->is_active !== false;
     }
 
     public function hasVerifiedEmailOtp(): bool
@@ -56,11 +68,7 @@ class User extends Authenticatable
 
     public function roleLabel(): string
     {
-        return match ($this->role) {
-            self::ROLE_ADMIN => 'Admin / Pemilik Kos',
-            self::ROLE_PENGHUNI => 'Penghuni',
-            default => 'Calon Penyewa',
-        };
+        return self::ROLES[$this->role] ?? 'Calon Penyewa';
     }
 
     public function reservations(): HasMany

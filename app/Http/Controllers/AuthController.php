@@ -27,6 +27,16 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        if (! $request->user()->isActive()) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return back()
+                ->withErrors(['email' => 'Akun Anda sedang dinonaktifkan oleh pengelola. Hubungi admin jika memerlukan akses kembali.'])
+                ->onlyInput('email');
+        }
+
         if (! $request->user()->hasVerifiedEmailOtp()) {
             $user = $request->user();
             if (! $user->email_otp_expires_at || $user->email_otp_expires_at->isPast()) {
