@@ -10,9 +10,9 @@ Aplikasi web berbasis Laravel 13 untuk Kos Grahayana (Cluster Grahayana, Karawan
 |---:|---|---|---|
 | 1 | Therta Rizky Syaputra | 2410631170114 | Keamanan transaksi (`lockForUpdate`, `DB::transaction`), UI/UX responsif & aksesibilitas (`app.css`, `app.js`), `DatabaseSeeder`, & pengujian PHPUnit |
 | 2 | Hendriana Hidayatussibyan | 2410631170142 | Role akses, Reservasi, & Data kamar |
-| 3 | `[Slot Anggota 3 — Isi Nama]` | `[Isi NIM]` | `[Isi modul yang dikerjakan]` |
-| 4 | `[Slot Anggota 4 — Isi Nama]` | `[Isi NIM]` | `[Isi modul yang dikerjakan]` |
-| 5 | `[Slot Anggota 5 — Isi Nama]` | `[Isi NIM]` | `[Isi modul yang dikerjakan]` |
+| 3 | Gita Maharani | 2410631170022 | Konteks, Profil, dan Katalog |
+| 4 | Stefanie Roria Bintang | 2410631170111 | Kontrak,Tiket dan Database |
+| 5 | Afif Ghazanfar | 2410631170054 | Payment,OTP,Hosting |
 
 ## Data Usaha
 
