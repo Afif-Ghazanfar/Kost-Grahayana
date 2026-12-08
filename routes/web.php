@@ -110,6 +110,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::patch('/pembayaran/{payment}', [Admin\PaymentController::class, 'verify'])->name('payments.verify');
     Route::post('/pembayaran/tagihan', [Admin\PaymentController::class, 'storeInvoice'])->name('payments.invoice');
 
+    Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('reports.index');
+    Route::get('/laporan/cetak', [Admin\ReportController::class, 'printPdf'])->name('reports.print');
+    Route::get('/laporan/excel', [Admin\ReportController::class, 'exportExcel'])->name('reports.excel');
+
     Route::get('/penghuni', [Admin\TenantController::class, 'index'])->name('tenants.index');
     Route::post('/penghuni', [Admin\TenantController::class, 'store'])->name('tenants.store');
     Route::post('/penghuni/kontrak', [Admin\TenantController::class, 'storeTenancy'])->name('tenants.tenancy.store');
