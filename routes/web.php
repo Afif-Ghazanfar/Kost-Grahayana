@@ -110,6 +110,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::patch('/pembayaran/{payment}', [Admin\PaymentController::class, 'verify'])->name('payments.verify');
     Route::post('/pembayaran/tagihan', [Admin\PaymentController::class, 'storeInvoice'])->name('payments.invoice');
 
+    Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('reports.index');
+    Route::get('/laporan/cetak', [Admin\ReportController::class, 'printPdf'])->name('reports.print');
+    Route::get('/laporan/excel', [Admin\ReportController::class, 'exportExcel'])->name('reports.excel');
+
     Route::get('/penghuni', [Admin\TenantController::class, 'index'])->name('tenants.index');
     Route::post('/penghuni', [Admin\TenantController::class, 'store'])->name('tenants.store');
     Route::post('/penghuni/kontrak', [Admin\TenantController::class, 'storeTenancy'])->name('tenants.tenancy.store');
@@ -119,4 +123,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/keluhan', [Admin\TicketController::class, 'index'])->name('tickets.index');
     Route::patch('/keluhan/{ticket}', [Admin\TicketController::class, 'update'])->name('tickets.update');
+
+    Route::get('/pengguna', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::get('/pengguna/tambah', [Admin\UserController::class, 'create'])->name('users.create');
+    Route::post('/pengguna', [Admin\UserController::class, 'store'])->name('users.store');
+    Route::get('/pengguna/{user}/ubah', [Admin\UserController::class, 'edit'])->name('users.edit');
+    Route::put('/pengguna/{user}', [Admin\UserController::class, 'update'])->name('users.update');
+    Route::patch('/pengguna/{user}/peran', [Admin\UserController::class, 'updateRole'])->name('users.role');
+    Route::patch('/pengguna/{user}/status', [Admin\UserController::class, 'toggleStatus'])->name('users.status');
 });
