@@ -72,11 +72,21 @@
         form.addEventListener('submit', function (event) {
             if (event.defaultPrevented) { return; }        // dibatalkan dialog konfirmasi
             if (!form.checkValidity()) { return; }         // serahkan ke validasi bawaan
-            var tombol = form.querySelector('button[type="submit"], input[type="submit"]');
+            if (form.dataset.submitting === '1') {
+                event.preventDefault();
+                return;
+            }
+            form.dataset.submitting = '1';
+            var tombol = event.submitter || form.querySelector('button[type="submit"], input[type="submit"]');
             if (!tombol || tombol.disabled) { return; }
-            tombol.disabled = true;
             tombol.dataset.label = tombol.textContent;
             tombol.textContent = 'Mengirim...';
+            // Tunda disabled agar name & value tombol yang diklik tetap ikut terkirim di payload form.
+            setTimeout(function () {
+                form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function (btn) {
+                    btn.disabled = true;
+                });
+            }, 0);
         });
     });
 })();
