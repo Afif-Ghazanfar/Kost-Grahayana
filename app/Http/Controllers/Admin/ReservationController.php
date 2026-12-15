@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
-use App\Models\Reservation;
+use App\Models\`Reser`vation;
 use App\Models\Room;
 use App\Models\Tenancy;
 use App\Models\User;
